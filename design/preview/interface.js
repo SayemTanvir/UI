@@ -28,7 +28,7 @@ function siteChrome(inner){
  <small class="disclaimer">${t('প্রতিযোগিতার জন্য তৈরি নকশার নমুনা। সরকারি সেবার জন্য সংশ্লিষ্ট সরকারি পোর্টাল ব্যবহার করুন।')}</small></div>`
 }
 const emblem=(sym,color)=>`<span class="disc ${color}">${ico(sym,34)}</span>`;
-const serviceCard=([sym,s,body,c,b,d])=>action(d,`<span class="spread">${emblem(sym,c)}${ico('right',22)}</span><strong>${t(s)}</strong><span class="hint">${t(body)}</span>`,'card');
+const serviceCard=([sym,s,body,c,b,d])=>action(d,`${stitchedFlower()}<span class="spread">${emblem(sym,c)}${ico('right',22)}</span><strong>${t(s)}</strong><span class="hint">${d==='detail'?bilingual('যোগ্যতা ও আবেদন','Eligibility and steps'):t(body)}</span>`,'card');
 const serviceLink=([sym,s,body,c,b,d])=>action(d,emblem(sym,c)+`<span>${t(s)}</span>`+ico(d==='detail'?'right':'go',19),'choice');
 function noticeList(){
  return bulletins.map(([date,title,slug],i)=>{
@@ -51,12 +51,13 @@ function home({photo=0,query='',finderState}={}){
  <section class="wrap popular"><div class="title spread"><h2>${t('জনপ্রিয় সেবা')}</h2>${jump('services',t('সব সেবা'))}</div>
  <div class="cards">${services.slice(0,4).map(serviceCard).join('')}</div>${shortcuts()}</section>
  ${finder(false)}<div class="wrap updates">${highlights()}<section class="news"><div class="columns">
- <div><div class="title spread"><h2>${bilingual('নির্বাচিত নোটিশ','Featured notices')}</h2>${jump(u.notice,t('সব নোটিশ'))}</div>
- ${noticeList()}</div>
+ ${allowanceGuide()}
  <aside class="help mint"><h3>${ico('headphones',26)}${t('সহায়তা প্রয়োজন?')}</h3>
  ${action('tel:333',ico('phone',21)+t('জাতীয় তথ্য ও সেবা')+`<strong>${num(333)}</strong>`,'phone')}
  ${action('tel:1098',ico('phone',21)+t('শিশু সহায়তা ফোন')+`<strong>${num(1098)}</strong>`,'phone')}
- ${jump('office',t('নিকটস্থ কার্যালয় খুঁজুন'))}</aside></div></section></div>${leadership()}`;
+ ${jump('office',t('নিকটস্থ কার্যালয় খুঁজুন'))}</aside>
+ <div class="notices-compact">${action('staff-notices',ico('doc',20)+bilingual('দাপ্তরিক নোটিশ','Office notices')+ico('chevron',18))}${jump(u.notice,t('সব নোটিশ'),'go')}</div>
+ </div></section></div>${leadership()}`;
  $('.portrait img').alt=t($('#people').content.querySelector('img').alt);
  $('#query').value=query;
  setupSearch();initHighlights(photo);syncMotion();
@@ -74,20 +75,20 @@ function detail(){
  main.innerHTML=`<section class="allowance mint"><div class="land" aria-hidden="true">${$("#paddy").innerHTML}</div><div class="wrap">
  <nav class="crumb" aria-label="${t('অবস্থান')}">${action('home',t('হোম'))}${ico('chevron',15)}${action('services',t('নাগরিক সেবা'))}${ico('chevron',15)}${t('বয়স্ক ভাতা')}</nav>
  <div class="spread summary"><div class="lead">${emblem('elder','main-symbol')}<div><h1>${t('বয়স্ক ভাতা')}</h1><p>${t('স্বল্প আয়ের প্রবীণ নাগরিকদের জন্য মাসিক আর্থিক সহায়তা।')}</p></div></div>
- <div class="rate spread">${mandala()}<div>${t('মাসিক ভাতা')}<small>${t('২০২৬–২৭ অর্থবছর')}</small></div><b>${t('৭০০ টাকা')}</b></div></div></div></section>
+ <div class="rate spread">${stitchedFlower()}<div>${t('মাসিক ভাতা')}<small>${t('২০২৬–২৭ অর্থবছর')}</small></div><b>${t('৭০০ টাকা')}</b></div></div></div></section>
  ${quickNavigation()}
  <div class="wrap information"><aside class="apply">
  <h2 class="web">${t('আবেদনের আগে')}</h2><p class="web">${bilingual('এই যাচাইয়ে নাম বা পরিচয়পত্রের নম্বর দিতে হবে না।','You can check without entering a name or ID number.')}</p>
  ${btn('q1',bilingual('৫ প্রশ্নে যোগ্যতা যাচাই','Check eligibility in 5 questions'),'','list')}${portal}
  <div class="get-support">${action('office',ico('phone',18)+bilingual('স্থানীয় অফিসে কথা বলুন','Contact a local office'))}</div>
  <p class="period">${ico('calendar',18)}<span>${bilingual('আবেদনের সময়সীমা সরকারি পোর্টালে দেখুন।','Check application dates on the official portal.')}</span></p></aside>
- <article><section><h2>${t('কারা ভাতা পেতে পারেন?')}</h2>
+ <article><section><h2>${sectionNumber(1)}${t('কারা ভাতা পেতে পারেন?')}</h2>
  <div class="limits">${[['পুরুষের বয়স','৬৫ বছর','বা বেশি'],['নারীর বয়স','৬২ বছর','বা বেশি'],['বার্ষিক গড় আয়','৪৫,০০০ টাকা','বা কম']].map(([label,value,condition],i)=>`<div><span class="limit-label">${ico(['calendar','calendar','wallet'][i],22)}${t(label)}</span><strong>${t(value)}<span>${t(condition)}</span></strong></div>`).join('')}</div>
  ${list([t('বাংলাদেশের নাগরিক ও সংশ্লিষ্ট এলাকার স্থায়ী বাসিন্দা হতে হবে।'),t('জাতীয় পরিচয়পত্র বা জন্মনিবন্ধন নম্বর থাকতে হবে।'),t('স্থানীয় বাছাই কমিটি চূড়ান্তভাবে ভাতাপ্রাপ্তদের নির্বাচন করে।')],'circle')}
  <div class="exclusions">${ico('info',21)}<div><b>${t('যাঁরা এই ভাতা পাবেন না')}</b><p>${t('সরকারি পেনশনভোগী, ভিজিডি কার্ডধারী দুস্থ নারী এবং সরকারি বা বেসরকারি প্রতিষ্ঠান থেকে নিয়মিত আর্থিক অনুদান বা ভাতা পান এমন ব্যক্তি।')}</p></div></div></section>
  ${prepareList()}
- <section class="procedure"><h2>${t('কীভাবে আবেদন করবেন?')}</h2>
- <ol class="steps">${[t('আবেদন চলাকালে সরকারি ভাতা পোর্টালে গিয়ে ‘বয়স্ক ভাতা’ বেছে নিন।'),t('পরিচয়পত্র অনুযায়ী ব্যক্তিগত তথ্য ও যোগাযোগের ঠিকানা লিখুন।'),t('সব তথ্য মিলিয়ে দেখে আবেদন জমা দিন। প্রয়োজনে স্থানীয় সমাজসেবা কার্যালয়ে যোগাযোগ করুন।')].map((s,i)=>`<li><span>${num(i+1)}</span>${s}</li>`).join('')}</ol>
+ <section class="procedure"><h2>${sectionNumber(3)}${t('কীভাবে আবেদন করবেন?')}</h2>
+ <ol class="steps">${[t('আবেদন চলাকালে সরকারি ভাতা পোর্টালে গিয়ে ‘বয়স্ক ভাতা’ বেছে নিন।'),t('পরিচয়পত্র অনুযায়ী ব্যক্তিগত তথ্য ও যোগাযোগের ঠিকানা লিখুন।'),t('সব তথ্য মিলিয়ে দেখে আবেদন জমা দিন। প্রয়োজনে স্থানীয় সমাজসেবা কার্যালয়ে যোগাযোগ করুন।')].map((s,i)=>`<li><span>${ico(['globe','doc','check'][i],18)}</span>${s}</li>`).join('')}</ol>
  ${btn(u.portal,t('আবেদন পোর্টালে যান'),'handset','','go')}${jump(u.info,bilingual('সমাজসেবা অধিদপ্তরের নির্দেশনা','Official DSS guidance'),'go')}
  <div class="after-apply"><h3>${ico('clock',23)}${bilingual('ইতিমধ্যে আবেদন করেছেন?','Already applied?')}</h3>
  <p>${bilingual('আবেদনের ট্র্যাকিং আইডি দিয়ে সরকারি পোর্টালে সর্বশেষ অবস্থা দেখুন।','Use your tracking ID to check the latest status on the official portal.')}</p>
@@ -138,6 +139,9 @@ function show(d){
  const guided=d==='guide'||d.startsWith('guide-');
  if(guided){
   title=guideTitle();html='<div class="guide-body">'+guideContent(d)+'</div>'
+ }else if(d==='staff-notices'){
+  title=bilingual('দাপ্তরিক নোটিশ','Office notices');
+  html='<div class="notice-dialog">'+noticeList()+jump(u.notice,t('সব নোটিশ'),'go')+'</div>'
  }else if(directoryOpen){
   title=directoryLabel();html=directory()
  }else if(d==='access'){
@@ -161,7 +165,8 @@ function show(d){
   html=`<div class="outcome">${emblem('circle','action')}
   <h3>${t('প্রাথমিক শর্তগুলো মিলেছে')}</h3>
   <p>${t('আপনার উত্তর অনুযায়ী প্রাথমিক শর্তগুলো মিলেছে। ভাতার জন্য চূড়ান্ত নির্বাচন করবে স্থানীয় বাছাই কমিটি।')}</p>
-  ${btn(u.portal,t('আবেদন পোর্টালে যান'),'','','go')}
+  ${btn('prepare',bilingual('প্রস্তুতির তালিকা দেখুন','Open preparation checklist'),'','list')}
+  ${jump(u.portal,t('আবেদন পোর্টালে যান'),'go')}
   ${action('q1',t('আবার যাচাই করুন'),'jump')}</div>`
  }else return;
  const old=$('#progress')?.style.width||'0%',open=modal.open;
@@ -186,7 +191,7 @@ function show(d){
 }
 function renderPage(state){
  stopSectionTracking();
- const inner=location.hash==='#detail';
+ const inner=allowanceRoute()>=0;
  stopHighlights();
  siteChrome(inner);inner?detail():home(state);syncReading();
  $('.skip').textContent=t('মূল অংশে যান');
@@ -197,21 +202,35 @@ function route(focus=true){
  if($('#photoViewer').open)$('#photoViewer').close();
  renderPage();
  window.scrollTo({top:0,behavior:'instant'});
- if(location.hash==='#highlights')focusHighlights();
+ if(allowanceRoute()>0)openAllowanceSection(allowanceRoute());
+ else if(location.hash==='#highlights')focusHighlights();
  else if(location.hash==='#map'||location.hash.startsWith('#map/')){
   const section=main.querySelector('.inline-finder');
   section.tabIndex=-1;section.focus({preventScroll:true});
   section.scrollIntoView({behavior:'instant',block:'start'});
  }
+ else if(focus&&history.state?.returnStep&&$('.allowance-path')){
+  const link=document.getElementById(history.state.returnStep);
+  if(link){link.focus({preventScroll:true});link.scrollIntoView({block:'center',behavior:'instant'})}
+ }
  else if(focus){const h=main.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true})}
 }
 document.addEventListener('click',e=>{
+ const pathLink=e.target.closest('.allowance-path a');
+ if(pathLink&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
+  history.replaceState({...history.state,returnStep:pathLink.id},'');
+  return
+ }
  if(e.target.closest('.skip')){e.preventDefault();main.focus();main.scrollIntoView({block:'start'});return}
  const option=e.target.closest('[data-setting]');
  if(option){applySetting(option.dataset.setting,option.getAttribute('aria-checked')!=='true');return}
  const node=e.target.closest('[data-do]');if(!node||e.ctrlKey||e.metaKey||e.shiftKey)return;
  const d=node.dataset.do;e.preventDefault();
  if(d==='close'){modal.close();return}
+ if(d==='prepare'||d==='apply-steps'){
+  if(modal.open)modal.close();
+  openAllowanceSection(d==='prepare'?1:2);return
+ }
  if(d==='highlights'){
   if(modal.open)modal.close();
   if(!$('#highlights'))location.hash='highlights';else focusHighlights();
@@ -224,7 +243,7 @@ document.addEventListener('click',e=>{
  if(d==='reset-access'){for(const [key] of options)applySetting(key,false);return}
  if(d==='home'||d==='detail'){
   if(modal.open)modal.close();
-  if((location.hash==='#detail')===(d==='detail'))window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'});
+  if((allowanceRoute()>=0)===(d==='detail'))window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'});
   else location.hash=d
  }else show(d)
 });

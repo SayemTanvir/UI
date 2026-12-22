@@ -17,8 +17,16 @@ Open `output/DSS-Interactive.html` in Chrome or Edge. The preview includes its o
 
 - Select **আমার জন্য কোন সেবা?** or **Find my services**. Choose whom you are helping, select one or more needs, and review the suggested routes.
 - Search for **বয়স্ক ভাতার আবেদন** or **old age application**. Open the allowance page and try **Not sure** during the five-question check. The selection committee makes the final decision.
+- The three numbered questions beside the gallery open eligibility, preparation and application instructions. On the service page, completing the checklist reveals the next step. The same three destinations are linked in the four-page PDF.
+- Select **Office notices** beneath the helplines to see the administrative updates or open the full notice board.
 - Look for **Bhanga** to see the Faridpur district marker. The public build uses place names and official directory links. It does not redistribute the department’s bulk list of telephone numbers and email addresses.
 - Use the language, theme and reading controls to try different accessibility settings. The gallery supports the keyboard, touch input, manual pause and reduced motion.
+
+## Observed usability sessions
+
+The build produces a separate `output/DSS-Usability-Test.html` for a facilitator. With consent, use it to run four tasks in Bangla or English with an older adult, caregiver or person using assistive technology. Keep the prompts on the facilitator's device and show the participant only the prototype. Observe their first action and where they need help. No real application or call is needed.
+
+The sheet holds observations in memory until the tab is closed, reloaded or cleared. Only the facilitator can save a session CSV using the download button. Keep those files local. Automated checks of this tool do not represent participant results.
 
 ## Verification and exports
 
@@ -30,6 +38,7 @@ python scripts/test_preview.py
 python scripts/test_citizen.py
 python scripts/test_preferences.py
 python scripts/test_journey.py
+python scripts/test_usability.py
 python scripts/test_map.py
 python scripts/test_map.py --english
 python scripts/test_highlights.py

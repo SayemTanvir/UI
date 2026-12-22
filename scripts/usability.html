@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSS • Moderated usability session</title>
+<style>
+@font-face{font-family:Bangla;src:url(data:font/ttf;base64,{{FONT}}) format("truetype");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Segoe UI",Bangla,sans-serif;color:#193f35;background:#f3f7f3}
+header{background:#06473c;color:white}
+header div,main{max-width:840px;margin:auto;padding:17px 5%}
+header div,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header div{max-width:920px}
+header a{color:#ffdb87;text-underline-offset:4px}
+main{padding:24px 18px 56px}
+h1,h2,p{margin:0 0 12px}h1{font-size:30px;line-height:1.25}h2{font-size:21px}
+input,select,button{font:inherit;accent-color:#06594b}
+button,select{cursor:pointer;background:white;color:#075143;border:1px solid #9abaae;border-radius:9px;padding:10px 13px;font-weight:600;min-height:46px}
+button:disabled{cursor:default;opacity:.55}
+button[aria-pressed=true],.go{background:#00634f;border-color:#00634f;color:white}
+:focus-visible{outline:3px solid #bf6d08;outline-offset:3px}
+section{background:white;padding:clamp(14px,3vw,25px);border:1px solid #d1dfd6;border-radius:18px;margin:20px 0}
+label{display:block;margin:10px 0;font-weight:600}
+input{width:21px;height:21px;vertical-align:middle}
+select{display:block;width:100%;font-weight:400;margin-top:6px;color:#193f35}
+blockquote{padding:14px 18px;margin:12px 0;background:#ecf6f0;border-left:4px solid #0b6454;border-radius:0 8px 8px 0;font-size:19px}
+blockquote:lang(bn){font:550 21px/1.6 Bangla,sans-serif}
+summary{cursor:pointer;color:#00634f;font-weight:600;padding:8px 0}
+.taskbar{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.taskbar button{flex:1;font-size:15px;white-space:nowrap}
+output{font-weight:700;font-size:24px;font-variant-numeric:tabular-nums}
+.timer{margin:16px 0;border-block:1px solid #d1dfd6;padding:14px 0}
+small{color:#4b675d;font-size:14px}#summary{margin-block:12px;font-weight:600}
+#clear{border:0;background:none;text-decoration:underline}
+</style>
+</head>
+<body>
+<header><div><b>DSS · Usability session</b><a href="DSS-Interactive.html" target="_blank" rel="noopener">Open prototype ↗</a></div></header>
+<main>
+<h1>Can people find help on their own?</h1>
+<p>Use this sheet on the facilitator’s screen. Give the participant the prototype on a separate screen or phone. Read the Bangla or English prompt aloud. Let them use their usual reading settings and assistive technology.</p>
+<details open><summary>Before starting</summary>
+<blockquote lang="bn">আমরা ওয়েবসাইটটি পরীক্ষা করছি। সঠিক বা ভুল উত্তর নেই। আপনি যেকোনো সময় থামতে পারেন। নাম, পরিচয়পত্র বা ফোন নম্বর দেবেন না। আপনার সময় ও কোন কাজে সাহায্য লেগেছে তা লিখে রাখতে পারি কি?</blockquote>
+<p>We’re testing the website. There are no wrong answers. You can stop at any time. Please leave out names, ID numbers and phone numbers. May I note how long tasks take and where you need help?</p>
+<small>Start only with consent. Avoid entering real details, calling offices or submitting forms. Reset the prototype to its homepage between tasks. Stop the timer before giving hints. Skip any task on request.</small>
+</details>
+<label><input type="checkbox" id="consent"> Participant agreed to anonymous observations</label>
+<label>Test device<select id="device"><option>Phone</option><option>Desktop</option><option>Tablet</option></select></label>
+<nav class="taskbar" aria-label="Tasks"></nav>
+<section>
+<h2 id="title" tabindex="-1"></h2>
+<blockquote lang="bn" id="bn"></blockquote><p id="en"></p>
+<details id="criterion"><summary>Facilitator’s success criterion</summary><p id="goal"></p></details>
+<div class="line timer"><output id="elapsed" aria-live="off">00:00</output><div><button id="clock" class="go">Start timer</button> <button id="reset">Reset time</button></div></div>
+<label>First action<select id="first"><option value="">Choose if observed</option><option>Search</option><option>Service finder</option><option>Service card</option><option>Allowance guide</option><option>Office map</option><option>Menu</option><option>Other</option></select></label>
+<label>Outcome<select id="result"><option value="">Not recorded</option><option>Unaided</option><option>With help</option><option>Could not finish</option><option>Skipped</option></select></label>
+<label>Where did they have difficulty?<select id="issue"><option value="">No difficulty observed</option><option>Getting started</option><option>Reading or understanding</option><option>Searching</option><option>Navigation</option><option>Input or controls</option><option>Access barrier</option><option>Other</option></select></label>
+<button id="next" class="go">Next task</button>
+</section>
+<h2>Session results</h2>
+<div id="summary" role="status"></div>
+<p>Only this tab holds the observations. Save one anonymous file per participant before clearing the sheet. Reloading clears unsaved results.</p>
+<div class="line"><button id="download" class="go">Save CSV</button><button id="clear">Clear session</button></div>
+</main>
+<script>
+const tasks=[
+ ['Find support','আপনার পরিবারের একজন প্রবীণ মানুষ মাসিক আর্থিক সহায়তা খুঁজছেন। কোন সেবাটি তাঁর জন্য উপযুক্ত হতে পারে?','An older family member needs monthly financial help. Find a service that might suit them.','Identifies the old age allowance and reaches its detail page without a hint.'],
+ ['Understand the requirements','আপনার মা এই ভাতার জন্য আবেদন করতে চান। কত বছর বয়স হলে তিনি আবেদন করতে পারবেন? বয়স প্রমাণের একটি উপায় দেখান।','Your mother wants to apply. Find the minimum age for a woman and show one way to prove her age.','Finds both the age for women and one accepted document on the page.'],
+ ['Get local help','ফরিদপুরের ভাঙ্গায় থাকেন এমন একজন আত্মীয় কোথায় যোগাযোগ করতে পারেন? নম্বরে কল করার দরকার নেই।','Find where a relative living in Bhanga, Faridpur could ask for help. Stop before placing a call.','Locates Bhanga under Faridpur and identifies a contact option or the official directory.'],
+ ['Follow up','আবেদন আগেই জমা দেওয়া হয়েছে। এখন কোথায় গিয়ে আবেদনের সর্বশেষ অবস্থা জানবেন? কোনো তথ্য লিখবেন না।','You already applied. Show where you would check the status. Do not enter any details.','Identifies application tracking on the homepage or the allowance page. Stop before opening the government site.']
+];
+const $=id=>document.getElementById(id);
+const fields=['first','result','issue'];
+const data=tasks.map(()=>({ms:0,first:'',result:'',issue:''}));
+let current=0,since=null;
+const seconds=()=>Math.floor((data[current].ms+(since===null?0:performance.now()-since))/1000);
+function time(){const n=seconds();$('elapsed').textContent=[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')}
+function stop(){if(since!==null)data[current].ms+=performance.now()-since;since=null;time()}
+function sync(){
+ const consent=$('consent').checked;
+ const count=data.filter(r=>r.result).length;
+ $('clock').textContent=since===null?(data[current].ms?'Resume timer':'Start timer'):'Stop timer';
+ $('summary').textContent=count+' of 4 outcomes recorded · '+data.filter(r=>r.result==='Unaided').length+' unaided';
+ for(const id of [...fields,'clock','reset'])$(id).disabled=!consent;
+ $('download').disabled=!consent||!count||since!==null;
+ $('next').textContent=current<3?'Next task':'Review results';
+ [...document.querySelectorAll('.taskbar button')].forEach((b,i)=>{
+  b.setAttribute('aria-pressed',String(i===current));b.textContent='Task '+(i+1)+(data[i].result?' ✓':'')
+ });
+ time()
+}
+function choose(i,focus=true){
+ stop();current=i;
+ ['title','bn','en','goal'].forEach((id,k)=>$(id).textContent=tasks[i][k]);
+ $('criterion').open=false;
+ fields.forEach(id=>$(id).value=data[i][id]);
+ sync();if(focus)$('title').focus()
+}
+tasks.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>choose(i);document.querySelector('nav').append(b)});
+fields.forEach(id=>$(id).onchange=()=>{if(id==='result')stop();data[current][id]=$(id).value;sync()});
+$('clock').onclick=()=>{if(since===null)since=performance.now();else stop();sync()};
+$('reset').onclick=()=>{stop();data[current].ms=0;sync()};
+$('next').onclick=()=>{stop();sync();if(current<3)choose(current+1);else $('summary').scrollIntoView()};
+$('consent').onchange=()=>{if(!$('consent').checked){stop();data.forEach(r=>Object.assign(r,{ms:0,first:'',result:'',issue:''}));choose(0,false)}sync()};
+$('clear').onclick=()=>{if(confirm('Discard this session and return to the first task?'))location.reload()};
+$('download').onclick=()=>{
+ const rows=[['device','task','seconds','first_action','outcome','difficulty'],...data.map((r,i)=>[$('device').value,tasks[i][0],r.ms?Math.round(r.ms/1000):'',r.first,r.result,r.issue])];
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.download='DSS-session.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+$('consent').checked=false;
+choose(0,false);setInterval(time,500);
+</script>
+</body></html>

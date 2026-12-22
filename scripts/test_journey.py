@@ -30,6 +30,29 @@ with sync_playwright() as pw:
         if width==390:
             box = loc('.card').nth(3).bounding_box()
             assert box['y']+box['height']<=844
+        assert loc('.updates .notice').count()==0
+        click('.notices-compact button')
+        assert loc('.notice-dialog a.notice').count()==3
+        t.keyboard.press('Escape')
+        t.wait_for_selector('#dialog',state='hidden')
+        for index,heading in enumerate(['.allowance h1','.proof h2','.procedure h2']):
+            link='#path-'+str(index)
+            loc(link).focus()
+            t.keyboard.press('Enter')
+            t.wait_for_selector(heading)
+            assert loc(heading).evaluate('e=>document.activeElement===e')
+            fits()
+            if index:
+                assert loc(heading).bounding_box()['y']>=loc('.guide-bar').bounding_box()['height']-1
+                assert loc('.page-guide button').nth(index).get_attribute('aria-current')=='location'
+            if index==1:
+                for item in loc('.proof input').all():item.check()
+                click('[data-do=apply-steps]')
+                assert loc('.procedure h2').evaluate('e=>e===document.activeElement')
+            t.go_back()
+            t.wait_for_selector(link)
+            assert loc(link).evaluate('e=>document.activeElement===e')
+        t.evaluate('scrollTo(0,0)')
         for text,first in [('বয়স্ক ভাতার আবেদন','#detail'),('বয়স্কভাতা','#detail'),('old age application','#detail'),('help for my mother','#detail'),('চিকিৎসার টাকা','6922dc97933eb65569e1122e'),('money for treatment','6922dc97933eb65569e1122e'),('track my application',tracking),('আবেদনের অবস্থা',tracking)]:
             loc('#query').fill(text)
             assert first in loc('#results .choice').first.get_attribute('href'),(text,loc('#results').inner_text())
@@ -95,7 +118,9 @@ with sync_playwright() as pw:
             click('.answers button:last-child' if step==5 else '.answers button:first-child')
         assert len(set(results))==5
         assert loc('.outcome a').count()==1
-        t.keyboard.press('Escape')
+        click('.outcome [data-do=prepare]')
+        assert loc('.proof h2').evaluate('e=>document.activeElement===e')
+        assert not loc('#dialog').is_visible()
         t.reload()
         assert loc('.proof input:checked').count()==0
         assert not errors,errors

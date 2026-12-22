@@ -43,4 +43,6 @@ html = get(src / "template.html")
 for key, value in tokens.items():
     html = html.replace("{{" + key + "}}", value)
 dest.write_text(html,encoding="utf-8")
+study=get(root/'scripts/usability.html').replace('{{FONT}}',tokens['FONT'])
+(dest.parent/'DSS-Usability-Test.html').write_text(study,encoding='utf-8')
 print(dest, dest.stat().st_size)

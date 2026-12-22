@@ -3,6 +3,7 @@
 /research/
 /tmp/
 /LOCAL-HANDOFF.md
+DSS-session*.csv
 /design/prototype/connect.figma.js
 /design/prototype/screens.json
 /scripts/package_pdf.py

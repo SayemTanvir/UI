@@ -75,6 +75,26 @@ function setupGuide(){
  choices.onchange=sync;
  sync();
 }
+// Keep the same three steps on the home page, service page and in exported layouts.
+const allowanceRoutes=['#detail','#detail/documents','#detail/apply'];
+const allowanceRoute=()=>allowanceRoutes.indexOf(location.hash);
+const sectionNumber=n=>'<span class="step-number" aria-hidden="true">'+num(n)+'</span>';
+function allowanceGuide(){
+ const questions=[
+  [t('কারা ভাতা পেতে পারেন?'),bilingual('বয়স ও আয়ের শর্ত মিলিয়ে দেখুন','Check the age and income requirements')],
+  [bilingual('কী কী লাগবে?','What do I need?'),bilingual('বয়সের প্রমাণ, পরিচিতি নম্বর ও যোগাযোগের তথ্য','Proof of age, ID number and contact details')],
+  [t('কীভাবে আবেদন করবেন?'),bilingual('আবেদনের ধাপ ও সরকারি পোর্টাল দেখুন','See the steps and the official portal')]
+ ];
+ return '<nav class="allowance-path" aria-labelledby="path-title"><h2 id="path-title">'+
+  bilingual('বয়স্ক ভাতার আবেদন','Applying for old age allowance')+'</h2><ol>'+
+  questions.map(([question,description],i)=>'<li><a id="path-'+i+'" data-step="'+i+'" href="'+allowanceRoutes[i]+'">'+
+   sectionNumber(i+1)+'<span><b>'+question+'</b><small>'+description+'</small></span>'+ico('right',20)+'</a></li>').join('')+
+  '</ol></nav>'
+}
+function openAllowanceSection(i){
+ const button=document.querySelectorAll('.page-guide button')[i];
+ if(button)button.click()
+}
 function quickNavigation(){
  const links=[
   ['যোগ্যতা','Eligibility','.information article h2'],
@@ -92,9 +112,10 @@ function prepareList(){
   [bilingual('পরিচিতি নম্বর','Identification number'),bilingual('জাতীয় পরিচয়পত্র বা জন্মনিবন্ধন নম্বর।','National ID number or birth registration number.')],
   [bilingual('যোগাযোগের তথ্য','Contact information'),bilingual('বর্তমান ঠিকানা ও যোগাযোগের ফোন নম্বর।','Current address and a contact phone number.')]
  ];
- return '<section class="proof"><div class="spread"><h2>'+bilingual('আবেদনের প্রস্তুতি','Prepare to apply')+'</h2><output aria-live="polite"></output></div><p class="proof-intro">'+
+ return '<section class="proof"><div class="spread"><h2>'+sectionNumber(2)+bilingual('আবেদনের প্রস্তুতি','Prepare to apply')+'</h2><output aria-live="polite"></output></div><p class="proof-intro">'+
   bilingual('যা প্রস্তুত আছে তাতে টিক দিন। এখানে কোনো নম্বর লিখতে হবে না।','Tick each item you have ready. No numbers are entered here.')+'</p>'+
-  rows.map(([title,desc])=>'<label><input type="checkbox"><span><b>'+title+'</b>'+desc+'</span></label>').join('')+'</section>'
+  rows.map(([title,desc])=>'<label><input type="checkbox"><span><b>'+title+'</b>'+desc+'</span></label>').join('')+
+  '<div class="prepared" hidden>'+jump('apply-steps',bilingual('আবেদনের ধাপ দেখুন','See how to apply'))+'</div></section>'
 }
 let stopSectionTracking=()=>{};
 function setupDetail(){
@@ -111,7 +132,7 @@ function setupDetail(){
   frame=0;
   const sideBySide=sections[3][1].getBoundingClientRect().left>sections[0][1].getBoundingClientRect().right;
   const help=sections[3][1];
-  if(sideBySide&&help===document.activeElement&&Math.abs(help.getBoundingClientRect().top-82)<3){
+  if(sideBySide&&help===document.activeElement&&Math.abs(help.getBoundingClientRect().top-parseFloat(getComputedStyle(help).scrollMarginTop))<3){
    mark(sections[3][0]);return
   }
   const visible=sections.filter(([,target],i)=>(i!==3||!sideBySide)&&target.getBoundingClientRect().top<bar.offsetHeight+54);
@@ -138,7 +159,8 @@ function setupDetail(){
  function update(){
   const done=items.filter(i=>i.checked).length;
   progress.textContent=num(done)+' / '+num(items.length);
-  progress.setAttribute('aria-label',bilingual('প্রস্তুত আছে','Items ready'));
+  progress.setAttribute('aria-label',bilingual(num(items.length)+'টির মধ্যে '+num(done)+'টি প্রস্তুত',done+' of '+items.length+' items ready'));
+  $('.prepared').hidden=done!==items.length;
  }
  $('.proof').onchange=update;
  update()

@@ -17,6 +17,7 @@ if not archive.exists() and output.is_file():
 titles=['Homepage | Desktop','Homepage | Mobile','Old age allowance | Desktop','Old age allowance | Mobile']
 doc=pdf.open()
 navigation=[]
+section_offsets=[]
 with sync_playwright() as p:
     browser=p.chromium.launch(channel="chrome",headless=True)
     for i,w in enumerate([1440,390,1440,390]):
@@ -36,6 +37,9 @@ with sync_playwright() as p:
         page.set_viewport_size(dict(width=w,height=height))
         page.screenshot(path=str(directory/f'layout{i+1}.png'))
         # Map the active service path to the equivalent viewport in the four-page PDF.
+        section_offsets.append(page.evaluate("""() => [0,...['.proof h2','.procedure h2'].map(sel=>{
+            const el=document.querySelector(sel);return el?el.getBoundingClientRect().top-24:0;
+        })]"""))
         navigation.append(page.evaluate("""() => {
             const bounds=el=>{const r=el.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};
             const links=[];
@@ -45,6 +49,18 @@ with sync_playwright() as p:
                 links.push({rect:bounds(a),to:target?'self':a.dataset.do||'home',
                     y:target?Math.max(0,bounds(document.querySelector(target))[1]-24):0});
             }
+            for(const a of document.querySelectorAll('.allowance-path a')){
+                links.push({rect:bounds(a),to:'detail',step:Number(a.dataset.step)});
+            }
+            for(const [sel,to] of [['.guide-open','.popular'],['header [data-do="office"]','.inline-finder'],['header [data-do="highlights"]','.highlights']]){
+                const section=document.querySelector(to);
+                if(!section)continue;
+                for(const a of document.querySelectorAll(sel)){
+                    if(a.getClientRects().length)links.push({rect:bounds(a),to:'self',y:section.getBoundingClientRect().top-12})
+                }
+            }
+            const notices=document.querySelector('.notices-compact button');
+            if(notices)links.push({rect:bounds(notices),uri:u.notice});
             return links;
         }"""))
         page.add_style_tag(content=f"@page{{ size:{w}px {height+4}px }} body{{width:{w}px}}")
@@ -60,9 +76,14 @@ doc.set_metadata({"title": "Department of Social Services | Bangladesh", "subjec
 doc.set_toc([[1,title,i+1] for i,title in enumerate(titles)])
 for i,links in enumerate(navigation):
     for link in links:
+        box=pdf.Rect(*(v*.75 for v in link['rect']))
+        if 'uri' in link:
+            doc[i].insert_link({'kind':pdf.LINK_URI,'from':box,'uri':link['uri']})
+            continue
         target={'self':i, 'home':i%2, 'detail':2+i%2}[link['to']]
-        doc[i].insert_link({'kind':pdf.LINK_GOTO, 'from':pdf.Rect(*(v*.75 for v in link['rect'])),
-                            'page':target, 'to':pdf.Point(0,link['y']*.75), 'zoom':0})
+        y=section_offsets[target][link['step']] if 'step' in link else link['y']
+        doc[i].insert_link({'kind':pdf.LINK_GOTO, 'from':box,
+                            'page':target, 'to':pdf.Point(0,y*.75), 'zoom':0})
     # Keep native resolution and vector lettering. Compress only the large, opaque hero photo.
     for ref,mask,width,height,_,_,_,_,encoding,*_ in doc[i].get_images():
         if mask==0 and (width,height)==(1536,1024) and encoding=='FlateDecode':

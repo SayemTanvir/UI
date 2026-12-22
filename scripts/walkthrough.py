@@ -23,19 +23,24 @@ with sync_playwright() as p:
     const clamp=x=>Math.min(1,Math.max(0,x));
     const motion=x=>clamp(x)*clamp(x)*(3-2*clamp(x));
     const actions=[
-        [-6.2,'.guide-open',.75],
-        [-4.4,'[data-do="guide-person-0"]',.72],
-        [-2.94,'.need-options label:nth-child(1)',.55],
-        [-1.93,'.need-options label:nth-child(2)',.46],
-        [-.85,'[data-do="guide-results"]',.6],
-        [1.9,'.match-group [data-do="detail"]',.74],
-        [4.6,'.apply [data-do="q1"]',.79],
-        [6.6,'.answers button:first-child',.75],
-        [7.95,'.answers button:first-child',.3],
-        [9.3,'.answers button:first-child',.3],
-        [10.65,'.answers button:first-child',.3],
-        [12.3,'.answers button:last-child',.57],
-        [14.5,'dialog .tool',.65],
+        [-12.2,'.guide-open',.75],
+        [-10.4,'[data-do="guide-person-0"]',.72],
+        [-8.94,'.need-options label:nth-child(1)',.55],
+        [-7.93,'.need-options label:nth-child(2)',.46],
+        [-6.85,'[data-do="guide-results"]',.6],
+        [-4.1,'.match-group [data-do="detail"]',.74],
+        [-1.4,'.apply [data-do="q1"]',.79],
+        [0.6,'.answers button:first-child',.75],
+        [1.95,'.answers button:first-child',.3],
+        [3.3,'.answers button:first-child',.3],
+        [4.65,'.answers button:first-child',.3],
+        [6.3,'.answers button:last-child',.57],
+        [8.5,'.outcome [data-do="prepare"]',.65],
+        [9.85,'.proof label:nth-of-type(1) input',.75],
+        [10.85,'.proof label:nth-of-type(2) input',.45],
+        [11.85,'.proof label:nth-of-type(3) input',.45],
+        [13.05,'.prepared button',.63],
+        [15.4,'.page-guide button:nth-child(4)',.65],
         [16.95,'.office [data-do="office"]',.82],
         [19.1,'dialog .zone0',.8],
         [20.24,'dialog [data-district="ফরিদপুর"]',.55,'district'],
@@ -56,7 +61,7 @@ with sync_playwright() as p:
         [49.25,'[data-setting="large-print"]',.6],
         [50.75,'.reader-actions .btn',.65]
     ];
-    let galleryTop=0,pos=[660,521],i=0,latest=-10,last=-1;
+    let officeTop=0,galleryTop=0,pos=[660,521],i=0,latest=-16,last=-1;
     let times=new WeakMap();
     window.advance=async t=>{
       if(t>43.2&&t<46.4){
@@ -64,8 +69,8 @@ with sync_playwright() as p:
         const text='kidney'.slice(0,1+Math.floor((t-43.2)*6));
         if(input&&input.value!==text){input.value=text;input.dispatchEvent(new Event('input'))}
       }
-      if(t>14.6&&t<16.3)scrollTo(0,Math.round(371*motion((t-14.85)/.9)));
-      if(t>22.3&&t<23.95)scrollTo(0,Math.round(371*(1-motion((t-22.48)/.8))));
+      if(t>15.5&&t<16.2)officeTop=window.scrollY;
+      if(t>22.3&&t<23.95)scrollTo(0,Math.round(officeTop*(1-motion((t-22.48)/.8))));
       if(t>34&&t<=36.1)galleryTop=window.scrollY;
       if(t>36.1&&t<37.55)scrollTo(0,Math.round(galleryTop*(1-motion((t-36.3)/.98))));
       let x=pos[0],y=pos[1];
@@ -102,7 +107,7 @@ with sync_playwright() as p:
       if(!modal.open&&dot.parentElement!==document.body)document.body.append(dot);
       if(document.querySelector('#photoViewer').open)document.querySelector('#photoViewer').append(dot);
       const phase=clamp((t-latest)/.4);
-      dot.style.cssText='transform:translate('+(x-9)+'px,'+(y-9)+'px) scale('+(1-.2*Math.sin(Math.PI*clamp(phase*1.7)))+');--alpha:'+(1-phase)+';--scale:'+(1+phase*2.1)+';opacity:'+Math.min(clamp((t+7.5)*3),clamp((51.4-t)*3));
+      dot.style.cssText='transform:translate('+(x-9)+'px,'+(y-9)+'px) scale('+(1-.2*Math.sin(Math.PI*clamp(phase*1.7)))+');--alpha:'+(1-phase)+';--scale:'+(1+phase*2.1)+';opacity:'+Math.min(clamp((t+13.5)*3),clamp((51.4-t)*3));
       for(const a of document.getAnimations()){
         if(!times.has(a)){times.set(a,t);a.pause()}
         a.currentTime=1000*(t-times.get(a));
@@ -114,26 +119,27 @@ with sync_playwright() as p:
     proc=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     current=0
     try:
-        for frame in range(-8*fps,52*fps):
+        for frame in range(-14*fps,52*fps):
             t=frame/fps
             loc=tab.evaluate('t=>window.advance(t)',t)
             if loc[2]!=current:
+                assert 0<=loc[0]<=1440 and 0<=loc[1]<=900,(t,loc)
                 print(t,loc,flush=True)
                 current=loc[2]
             encoded=session.send("Page.captureScreenshot",{'format':'jpeg','quality':96,'fromSurface':True,'optimizeForSpeed':True})['data']
             chunk=base64.b64decode(encoded)
-            if frame in [-160,-36,38,90,150,215,385,475,548,670,802,905]:
+            if frame in [-340,-216,-142,90,150,215,306,368,422,475,548,670,802,905]:
                 (root/'tmp'/f'frame{frame}.jpg').write_bytes(chunk)
             proc.stdin.write(chunk)
     finally:
         proc.stdin.close()
         proc.wait()
         browser.close()
-    assert proc.returncode==0 and current==32
+    assert proc.returncode==0 and current==37
 print(target,target.stat().st_size)
 for name,start,duration in [
-    ('Find-Services',0,11),('District-Map',25.6,5),('Gallery',33.25,10),
-    ('Language-Theme',45.6,3.8),('Search-Reading',49,11)
+    ('Find-Services',0,11),('Prepare',20,9.25),('District-Map',31.6,5),('Gallery',39.25,10),
+    ('Language-Theme',51.6,3.8),('Search-Reading',55,11)
 ]:
     subprocess.run([ffmpeg,'-hide_banner','-loglevel','error','-y','-ss',str(start),'-i',str(target),
                     '-t',str(duration),'-c:v','libx264','-crf','17','-preset','veryfast',

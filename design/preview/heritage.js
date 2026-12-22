@@ -1,3 +1,10 @@
+// Repeated diamonds and eight-petal flowers inspired by stitched textiles.
+function stitchedFlower(){
+ const petal='<path d="M0-8 -6-18 0-33 6-18Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M0-13 -2.5-19 0-26 2.5-19Z" fill="currentColor"/><path d="M0-37 -3-42 0-47 3-42Z" fill="currentColor"/>';
+ const spray='<path d="M0-28 -3-35 0-41 3-35Z" fill="currentColor"/><path d="M-5-29 0-24 5-29" stroke="currentColor" stroke-width="1.4" fill="none"/>';
+ const spokes=Array.from({length:8},(_,i)=>'<g transform="rotate('+i*45+')">'+petal+'<g transform="rotate(22.5)">'+spray+'</g></g>').join('');
+ return '<svg class="stitch" viewBox="-53 -53 106 106" aria-hidden="true">'+spokes+'<circle r="5" fill="currentColor"/><circle r="50" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 3"/></svg>'
+}
 // Bengali line ornament and the rice fields in the masthead.
 function sweep(){
  return `<svg class="sweep" viewBox="0 0 260 24" aria-hidden="true"><path d="M3 18 Q109 -6 250 13 M23 19 Q160 3 218 14" fill="none" stroke="#e7a82d" stroke-width="4" stroke-linecap="round"/></svg>`

@@ -18,7 +18,12 @@ with ZipFile(dst/'DSS-Design-files.zip') as z:
 screens=json.loads(script.split(';\n',1)[0].split(' = ',1)[1])['screens']
 with pdf.open(dst/'pdf/DSS-Citizen-Services.pdf') as doc:
     assert len(doc)==4
-    for page,screen in zip(doc,screens):
+    for i,(page,screen) in enumerate(zip(doc,screens)):
+        assert any(link.get('page')==(i+2)%4 for link in page.get_links())
+        assert any(link.get('uri','').endswith('/application-tracking') for link in page.get_links())
+        if i>=2:
+            assert '১ / ৩' in json.dumps(screen,ensure_ascii=False)
+            assert len([l for l in page.get_links() if l.get('page')==i])>=4
         assert abs(page.rect.width*4/3-screen['w'])<1
         assert abs(page.rect.height*4/3-screen['h'])<9
         assert len(page.get_text())>1000 and len(page.get_fonts())>0

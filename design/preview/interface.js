@@ -30,6 +30,12 @@ function siteChrome(inner){
 const emblem=(sym,color)=>`<span class="disc ${color}">${ico(sym,34)}</span>`;
 const serviceCard=([sym,s,body,c,b,d])=>action(d,`<span class="spread">${emblem(sym,c)}${ico('right',22)}</span><strong>${t(s)}</strong><span class="hint">${t(body)}</span>`,'card');
 const serviceLink=([sym,s,body,c,b,d])=>action(d,emblem(sym,c)+`<span>${t(s)}</span>`+ico(d==='detail'?'right':'go',19),'choice');
+function noticeList(){
+ return bulletins.map(([date,title,slug],i)=>{
+  const heading=bulletins[i-1]?.[0]===date?'':'<div class="notice-day">'+ico('calendar',18)+t(date)+'</div>';
+  return heading+action(u.notice+'/'+slug,'<span class="disc">'+ico('doc',22)+'</span><b>'+t(title)+'</b>'+ico('go',21),'notice')
+ }).join('')
+}
 function home({photo=0,query='',finderState}={}){
  main.innerHTML=`<section class="hero">${harvestScene()}<div class="wrap welcome spread">
  <div class="intro"><h1>${t('কোন সেবা')} <span>${t('খুঁজছেন?')}${sweep()}</span></h1>
@@ -39,18 +45,18 @@ function home({photo=0,query='',finderState}={}){
  <input type="search" id="query" placeholder="${searchPrompt()}" aria-label="${searchPrompt()}" aria-expanded="false" aria-controls="results" aria-autocomplete="list" role="combobox">
  <button class="btn gold">${t('খুঁজুন')} ${ico("right",21)}</button></div>
  <div id="results" role="listbox" aria-label="${t('সেবার তালিকা')}" hidden></div></form>
- <div class="quick guide-entry">${action('guide',ico('hand',21)+guideTitle()+ico('right',18),'guide-open')}${jump(u.tracking,trackLabel(),'go')}</div></div>
+ <div class="quick guide-entry">${action('guide',guideAction(),'guide-open')}${jump(u.tracking,trackLabel(),'go')}</div></div>
  <div class="artwork"><div class="sunprint">${mandala()}</div><div class="portrait">${$('#people').innerHTML}</div>${folkSeal()}</div></div>
  <button class="motion" data-do="motion" aria-label="${t('দৃশ্যের গতি থামান')}" title="${t('দৃশ্যের গতি থামান')}"><span></span></button></section>
  <section class="wrap popular"><div class="title spread"><h2>${t('জনপ্রিয় সেবা')}</h2>${jump('services',t('সব সেবা'))}</div>
  <div class="cards">${services.slice(0,4).map(serviceCard).join('')}</div>${shortcuts()}</section>
- ${finder(false)}${highlights()}<section class="news"><div class="wrap columns">
+ ${finder(false)}<div class="wrap updates">${highlights()}<section class="news"><div class="columns">
  <div><div class="title spread"><h2>${bilingual('নির্বাচিত নোটিশ','Featured notices')}</h2>${jump(u.notice,t('সব নোটিশ'))}</div>
- ${bulletins.map(([date,title,slug])=>action(u.notice+'/'+slug,`<span class="wide disc">${ico('doc',22)}</span><span><small>${t(date)}</small><b>${t(title)}</b></span>${ico('go',22)}`,'notice')).join('')}</div>
+ ${noticeList()}</div>
  <aside class="help mint"><h3>${ico('headphones',26)}${t('সহায়তা প্রয়োজন?')}</h3>
  ${action('tel:333',ico('phone',21)+t('জাতীয় তথ্য ও সেবা')+`<strong>${num(333)}</strong>`,'phone')}
  ${action('tel:1098',ico('phone',21)+t('শিশু সহায়তা ফোন')+`<strong>${num(1098)}</strong>`,'phone')}
- ${jump('office',t('নিকটস্থ কার্যালয় খুঁজুন'))}</aside></div></section>${leadership()}`;
+ ${jump('office',t('নিকটস্থ কার্যালয় খুঁজুন'))}</aside></div></section></div>${leadership()}`;
  $('.portrait img').alt=t($('#people').content.querySelector('img').alt);
  $('#query').value=query;
  setupSearch();initHighlights(photo);syncMotion();
@@ -179,6 +185,7 @@ function show(d){
  }
 }
 function renderPage(state){
+ stopSectionTracking();
  const inner=location.hash==='#detail';
  stopHighlights();
  siteChrome(inner);inner?detail():home(state);syncReading();

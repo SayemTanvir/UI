@@ -18,7 +18,7 @@ with sync_playwright() as p:
     def progress():
         return page.evaluate("document.querySelector('.timer-elapsed').getAnimations()[0]?.playState")
     assert active()=='0' and progress()=='running', (active(),progress())
-    page.screenshot(path=str(root/'output/DSS-Highlights.png'),clip={'x':0,'y':0,'width':1320,'height':542})
+    page.screenshot(path=str(root/'output/DSS-Highlights.png'))
     assert page.evaluate("document.querySelector('.timer-elapsed').getAnimations()[0].effect.getTiming().duration")==4000
     page.locator('.event-open').hover()
     assert progress()=='running'

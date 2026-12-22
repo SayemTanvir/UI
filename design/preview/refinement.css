@@ -1,0 +1,153 @@
+/* Keep the two-step route prominent beside keyword search. */
+.hero .guide-open{
+ background:#ffd16f;border:1px solid #eab65a;border-radius:12px;
+ min-height:50px;color:#103c33;gap:10px;padding:7px 16px;
+ font-size:18px;font-weight:700;line-height:1.35;
+}
+.guide-open .compass{flex:none;transition:transform .3s ease}
+.hero .guide-open small{font-size:15px;font-weight:600;border-left:1px solid #936f30;padding-left:11px}
+.hero .guide-open:hover,.hero .guide-open:focus-visible{background:#ffda8b;border-color:#ba8626}
+.hero .guide-open:hover .compass{transform:rotate(22deg)}
+.hero .guide-open:focus-visible,.guide-entry a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero .guide-entry{gap:8px 24px}
+.hero .guide-entry .jump{font-weight:650}
+.hero .intro>p{margin-bottom:21px}
+.hero .guide-entry .jump:hover{text-decoration:underline;text-underline-offset:4px}
+.hero .guide-entry .guide-open:hover{text-decoration:none}
+[data-theme=dark] .guide-open{border-color:#ffd16f}
+body.contrast .guide-open{color:#06261f;background:#ffdf87;border-color:#193e32}
+.results-list .directory-route{grid-column:2 / -1;display:flex;align-items:center;gap:5px;color:var(--green);min-height:44px;text-decoration:underline;text-underline-offset:3px}
+
+/* In-page links stay in view on the long service page. */
+.guide-bar{position:sticky;z-index:5;top:0;background:var(--canvas,#fff);border-bottom:1px solid var(--line)}
+.guide-bar .page-guide{padding:0;gap:12px;border:0}
+.guide-bar .page-guide button{
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ min-height:54px;border-radius:0;border-bottom:3px solid transparent;
+ color:var(--body);padding:5px 20px 2px;font-size:17px;
+}
+.guide-bar .page-guide button[aria-current]{border-color:var(--green);color:var(--green);background:var(--mint)}
+.guide-bar .page-guide button:focus-visible{outline-offset:-4px}
+.information :is(h2,h3){scroll-margin-top:82px}
+.information :is(h2,h3):focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.information :is(a,button,input,summary){scroll-margin-top:80px}
+.proof label{cursor:pointer}
+.proof label:hover b{color:var(--green)}
+.proof output{font-variant-numeric:tabular-nums}
+.proof:has(input:checked,.static-check.checked) output,.proof .static-check.checked{background:var(--green);color:var(--canvas,white)}
+.proof label:has(.static-check.checked) b{color:var(--green)}
+body.large-print .guide-bar{position:static}
+body.large-print .guide-bar button{font-size:19px}
+@media(max-height:460px){.guide-bar{position:static}}
+
+/* Share the wide screen between the ministry gallery and dated updates. */
+.updates{display:grid;gap:clamp(26px,3.5vw,54px);grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);align-items:start}
+.updates .highlights{width:100%;margin:0;min-width:0;padding:0}
+.updates .news{padding:0;background:none;min-width:0}
+.updates .columns{display:flex;flex-direction:column;gap:20px;align-items:stretch}
+.updates .news .title,.updates .event-head{min-height:44px;margin-bottom:17px}
+.updates .event-feature{display:block;border-radius:20px}
+.updates .event-stage{aspect-ratio:1.88;min-height:0}
+.updates .event-panel{padding:18px 24px 20px;gap:10px}
+.updates .event-tag{margin-bottom:5px}
+.updates .event-panel h3{font-size:24px;line-height:1.4}
+.updates .event-panel p{font-size:16px;line-height:1.55;margin:6px 0;min-height:0}
+.updates .event-thumbs{max-width:398px;gap:8px}
+.updates .event-thumbs button{aspect-ratio:1.6;min-height:46px}
+.updates .notice{padding:16px 0;gap:13px;align-items:center}
+.updates .notice b{font-size:17px}
+.updates .notice .disc{display:flex;flex:none;background:var(--paper);color:var(--green)}
+.updates .notice-day{display:flex;align-items:center;gap:8px;color:var(--green);font-size:16px;font-weight:600;padding:10px 0;border-bottom:1px solid var(--line)}
+.updates .notice:hover b{text-decoration:underline;text-underline-offset:4px}
+.updates .notice>.ico:last-child{flex:none}
+.updates .news .columns>div{width:100%}
+.updates .help{padding:22px 24px 18px}
+.updates .help .phone{height:auto;min-height:58px;margin:11px 0}
+.updates .help .jump{min-height:40px}
+.updates .news .title{margin-bottom:6px}
+.leaders{margin-top:40px;border-top:1px solid var(--line);padding:29px 0 32px}
+.profiles{margin-top:20px}
+.profile{border-top:0;padding-top:0}
+.popular{padding-bottom:36px}
+.inline-finder{margin-bottom:40px}
+@media(min-width:1200px){
+ .updates .news{align-self:stretch}
+ .updates .columns{height:100%;justify-content:space-between}
+ .updates .notice{min-height:90px}
+ .updates .help{padding:25px 26px}
+ .inline-finder:has(.resultbar) .atlas{padding:28px 0;--map-width:300px}
+ .inline-finder .location-content{padding-block:30px}
+}
+@media(max-width:1199px){
+ .hero .guide-entry{gap:8px 14px}
+ .hero .guide-open small{display:none}
+ .updates .event-stage{aspect-ratio:1.55}
+ .updates .event-panel{padding:17px 20px}
+ .updates .help{padding:18px}
+ .updates .notice{padding:13px 0}
+}
+@media(max-width:1000px){
+ .hero .guide-open>.ico:last-child{display:none}
+ .updates .notice .disc{width:34px;height:36px;border-radius:8px}
+ .updates .notice .disc .ico{width:18px;height:18px}
+ .hero .guide-entry{gap:6px 12px}
+ .hero .guide-open{padding:6px 11px;gap:6px;font-size:15px;min-height:44px}
+ .guide-open .compass{width:20px;height:20px}
+ .hero .intro>p{margin-bottom:16px}
+ .updates{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+ .updates h2{font-size:24px}
+ .updates .event-stage{aspect-ratio:1.25}
+ .updates .event-panel h3{font-size:21px}
+ .updates .notice b{font-size:16px}
+ .updates .event-panel{padding:16px}
+ .updates .help .phone{min-height:54px;margin:8px 0;font-size:15px}
+ .updates .help .jump{font-size:15px}
+ .updates .help{padding:16px}
+}
+@media(max-width:740px){
+ .hero .intro>p{margin-bottom:13px}
+ .hero .guide-open{padding:5px 10px;gap:6px}
+ .hero .guide-entry{gap:0 10px}
+ .hero .welcome{gap:10px}
+ .guide-bar .page-guide{gap:0;justify-content:space-between}
+ .guide-bar .page-guide button{padding-inline:3px;min-height:48px;font-size:16px}
+ :lang(en) .guide-bar .page-guide button{font-size:14px}
+ .guide-bar button .ico{display:none}
+ .information :is(h2,h3){scroll-margin-top:68px}
+ .updates{display:block}
+ .updates .event-stage{aspect-ratio:1.5}
+ .updates .event-head{margin-bottom:10px}
+ .updates .event-panel h3{font-size:20px}
+ .updates .event-panel{gap:9px;padding:15px 16px}
+ .updates .event-thumbs{gap:5px}
+ .updates .event-credit{font-size:14px}
+ .updates h2{font-size:22px}
+ .updates .news{margin-top:24px}
+ .updates .notice{padding:12px 0}
+ .updates .notice-day{padding:6px 0 10px;font-size:15px}
+ .updates .columns{gap:14px}
+ .leaders{margin-top:23px;padding:21px 0 18px}
+ .profiles{display:flex;flex-direction:column;gap:0;margin:10px 0 0}
+ .profile{flex-direction:row;align-items:center;gap:15px;padding:10px 0}
+ .profile+.profile{border-top:1px solid var(--line)}
+ .profile img{width:57px;height:68px;flex-shrink:0;border-radius:8px}
+ .profile .bio{flex:1;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;row-gap:3px}
+ .bio .position,.bio strong{grid-column:1}
+ .profile .bio span:last-child{grid-area:1 / 2 / span 2;font-size:0;gap:0}
+ .profile .bio span:last-child .ico{width:19px;height:19px}
+ .inline-finder{margin-bottom:21px}
+ .popular{padding-bottom:24px}
+}
+@media(max-width:378px){
+ .hero .guide-open{padding-inline:8px}
+ .guide-open .compass{display:none}
+}
+@media(max-width:352px){
+ .hero .guide-open{font-size:14px}
+ .updates .event-head h2,.updates .news .title h2{font-size:19px}
+ .updates .event-thumbs{gap:2px}
+}
+.large-print .updates :is(.event-panel p,.notice b,.phone){font-size:19px}
+.large-print .hero .guide-entry .guide-open{font-size:19px}
+@media(prefers-reduced-motion:reduce){.guide-open .compass{transition:none;transform:none!important}}
+.skip:not(:focus){clip-path:inset(50%)}

@@ -24,6 +24,9 @@ with sync_playwright() as pw:
             click('.theme-switch')
         fits()
         assert loc('.guide-entry a').get_attribute('href')==tracking
+        if width in (390,1440):
+            assert loc('.guide-entry').bounding_box()['height']<=54
+            assert loc('.updates .news').bounding_box()['width']<=width
         if width==390:
             box = loc('.card').nth(3).bounding_box()
             assert box['y']+box['height']<=844
@@ -72,6 +75,9 @@ with sync_playwright() as pw:
         for n,selector in enumerate(['.information article h2','.proof h2','.procedure h2','.office h3']):
             loc('.page-guide button').nth(n).click()
             assert loc(selector).first.evaluate('e=>e===document.activeElement')
+            t.wait_for_function("index=>document.querySelectorAll('.page-guide button')[index].getAttribute('aria-current')==='location'",arg=n)
+            assert loc('.page-guide [aria-current]').count()==1
+            assert loc(selector).first.bounding_box()['y']>=loc('.guide-bar').bounding_box()['height']-1
         assert loc('.after-apply a').get_attribute('href')==tracking
         for checkbox in loc('.proof label').all():checkbox.click()
         assert loc('.proof input:checked').count()==3

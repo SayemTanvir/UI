@@ -35,7 +35,7 @@ python scripts/test_map.py --english
 python scripts/test_highlights.py
 ```
 
-To recreate the four desktop and mobile screens locally, run `python scripts/river_pdf.py`, then `python scripts/export_design.py` and `python scripts/test_importer.py`. The latter simulates the Figma API. Review the actual frames in Figma before sharing. Local outputs and working notes are excluded from version control.
+To recreate the four desktop and mobile screens locally, run `python scripts/river_pdf.py`, then `python scripts/export_design.py` and `python scripts/test_importer.py`. The latter simulates the Figma API. Review the actual frames in Figma before sharing. The exports illustrate a Bhanga office search and one completed preparation item. The interactive checklist starts empty. Local outputs and working notes are excluded from version control.
 
 ## Sources and attribution
 

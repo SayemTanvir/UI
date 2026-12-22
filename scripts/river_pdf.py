@@ -30,8 +30,7 @@ with sync_playwright() as p:
         @page {margin:0}
         """)
         page.evaluate('document.fonts.ready')
-        if i<2:
-            page.evaluate((root/'scripts/map_example.js').read_text(encoding='utf8'))
+        page.evaluate((root/'scripts/map_example.js').read_text(encoding='utf8'))
         page.evaluate("Promise.all([...document.images].map(i=>i.decode()))")
         height=ceil(page.evaluate("document.querySelector('footer').getBoundingClientRect().bottom"))+1
         page.set_viewport_size(dict(width=w,height=height))

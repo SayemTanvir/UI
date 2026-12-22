@@ -22,6 +22,10 @@ with sync_playwright() as pw:
             const label=document.createElement('span');
             if(el.type==='checkbox'){
                 label.className='static-check';
+                if(el.checked){
+                    label.classList.add('checked');
+                    label.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+                }
                 el.replaceWith(label);
                 continue;
             }

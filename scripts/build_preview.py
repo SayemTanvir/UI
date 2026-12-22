@@ -28,7 +28,7 @@ tokens = {
     "PREFS": get(src / "preferences.js"),
     "ENGLISH": json.dumps(english, ensure_ascii=False),
     "JS": "\n".join(get(src / s) for s in ("heritage.js", "locations.js", "highlights.js", "directory.js", "journey.js", "interface.js")),
-    "CSS": "\n".join(get(src / s) for s in ("style.css", "heritage.css", "highlights.css", "preferences.css", "citizen.css", "journey.css")),
+    "CSS": "\n".join(get(src / s) for s in ("style.css", "heritage.css", "highlights.css", "preferences.css", "citizen.css", "journey.css", "refinement.css")),
     "EVENTS": json.dumps(events,ensure_ascii=False),
     "MEMBERS":get(assets/"members.json"), "CONTACTS":contacts,
     "MAP":get(assets/"office-map.json"),

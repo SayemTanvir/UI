@@ -1,5 +1,9 @@
 // The guide suggests directory entries. It never collects identity or contact details.
 const guideTitle=()=>bilingual('আমার জন্য কোন সেবা?','Find my services');
+function guideAction(){
+ const compass='<svg aria-hidden="true" class="compass" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.65"/><path d="M6.6 17.4 9.4 9.4 17.4 6.6 14.6 14.6Z" fill="currentColor"/><circle cx="12" cy="12" r="1.45" fill="var(--gold)"/></svg>';
+ return compass+guideTitle()+'<small>'+bilingual('২ ধাপে','2 steps')+'</small>'+ico('right',18);
+}
 const trackLabel=()=>bilingual('আবেদন ট্র্যাক করুন','Track application');
 const guideProfiles=[
  ['elder','প্রবীণ ব্যক্তি','Older person',['age','health','residence']],
@@ -78,8 +82,9 @@ function quickNavigation(){
   ['আবেদন','Apply','.procedure h2'],
   ['সাহায্য','Help','.office h3']
  ];
- return '<nav class="page-guide wrap" aria-label="'+bilingual('এই পাতায়','On this page')+'">'+links.map(([bn,en,target])=>
-  '<button type="button" data-destination="'+target+'">'+bilingual(bn,en)+'</button>').join('')+'</nav>'
+ const symbols=['list','doc','go','headphones'];
+ return '<div class="guide-bar"><nav class="page-guide wrap" aria-label="'+bilingual('এই পাতায়','On this page')+'">'+links.map(([bn,en,target],i)=>
+  '<button type="button" data-destination="'+target+'"'+(!i?' aria-current="location"':'')+'>'+ico(symbols[i],19)+bilingual(bn,en)+'</button>').join('')+'</nav></div>'
 }
 function prepareList(){
  const rows=[
@@ -91,11 +96,42 @@ function prepareList(){
   bilingual('যা প্রস্তুত আছে তাতে টিক দিন। এখানে কোনো নম্বর লিখতে হবে না।','Tick each item you have ready. No numbers are entered here.')+'</p>'+
   rows.map(([title,desc])=>'<label><input type="checkbox"><span><b>'+title+'</b>'+desc+'</span></label>').join('')+'</section>'
 }
+let stopSectionTracking=()=>{};
 function setupDetail(){
+ const bar=$('.guide-bar');
+ const sections=[...bar.querySelectorAll('button')].map(b=>[b,$(b.dataset.destination)]);
+ let frame=0;
+ function mark(button){
+  for(const [el] of sections){
+   if(el===button)el.setAttribute('aria-current','location');
+   else el.removeAttribute('aria-current');
+  }
+ }
+ function updateSection(){
+  frame=0;
+  const sideBySide=sections[3][1].getBoundingClientRect().left>sections[0][1].getBoundingClientRect().right;
+  const help=sections[3][1];
+  if(sideBySide&&help===document.activeElement&&Math.abs(help.getBoundingClientRect().top-82)<3){
+   mark(sections[3][0]);return
+  }
+  const visible=sections.filter(([,target],i)=>(i!==3||!sideBySide)&&target.getBoundingClientRect().top<bar.offsetHeight+54);
+  mark(visible.at(-1)?.[0]||sections[0][0]);
+ }
+ function sync(){if(!frame)frame=requestAnimationFrame(updateSection)}
+ window.addEventListener('scroll',sync,{passive:true});
+ window.addEventListener('resize',sync);
+ stopSectionTracking=()=>{
+  window.removeEventListener('scroll',sync);
+  window.removeEventListener('resize',sync);
+  cancelAnimationFrame(frame)
+ };
+
  $('.page-guide').onclick=e=>{
-  const destination=e.target.dataset.destination;
+  const button=e.target.closest('button');
+  const destination=button?.dataset.destination;
   if(!destination)return;
-  const el=$(destination);el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start'})
+  const el=$(destination);el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:'instant'});
+  mark(button)
  };
  const progress=$('.proof output');
  const items=[...document.querySelectorAll('.proof input')];

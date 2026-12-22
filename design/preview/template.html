@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#004d40">
+<title>সমাজসেবা অধিদপ্তর | নকশার নমুনা</title>
+<script>
+{{PREFS}}
+</script>
+<style>
+@font-face{font-family:Bangla;src:url('data:font/ttf;base64,{{FONT}}') format('truetype');font-weight:100 900;font-display:swap}
+{{CSS}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">মূল অংশে যান</a>
+<header id="header"></header>
+<main tabindex="-1" id="main"></main>
+<footer id="footer"></footer>
+<dialog id="dialog" aria-labelledby="popupTitle"><div id="panel"></div></dialog>
+<dialog id="photoViewer" aria-labelledby="full-title"></dialog>
+<template id="seal"><img src="data:image/png;base64,{{SEAL}}" width="56" height="56" alt=""></template>
+<template id="people"><img src="data:image/png;base64,{{PHOTO}}" width="1536" height="1024" alt="ফোনে সেবা খুঁজছেন এক প্রবীণ নারী ও তাঁর মেয়ে"></template>
+<template id="paddy"><img class="paddy" src="data:image/png;base64,{{PADDY}}" alt="" width="2172" height="724"></template>
+<template id="skyline"><img src="data:image/png;base64,{{SKYLINE}}" alt="" width="1020" height="84"></template>
+<script>
+'use strict';
+const english={{ENGLISH}};
+const members={{MEMBERS}},faces={{FACES}},officeMap={{MAP}},contacts={{CONTACTS}};
+const icons={{ICONS}};
+const events={{EVENTS}};
+const {u,stat,services,groups,offices,bulletins,prompts}={{DATA}};
+{{JS}}
+</script>
+<!--
+{{LICENSES}}
+-->
+</body>
+</html>

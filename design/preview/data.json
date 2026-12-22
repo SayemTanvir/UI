@@ -1,0 +1,692 @@
+{
+  "u": {
+    "portal": "https://dss.bhata.gov.bd/online-application",
+    "about": "https://dss.gov.bd/pages/static-pages/6922dc4d933eb65569e0f975",
+    "contact": "https://dss.gov.bd/pages/static-pages/6922dea5933eb65569e1c4ce",
+    "child": "https://dss.gov.bd/pages/static-pages/6922e03e933eb65569e2629f",
+    "privacy": "https://dss.gov.bd/pages/static-pages/6922dd1d933eb65569e13925",
+    "complaint": "https://grs.gov.bd/",
+    "notice": "https://dss.gov.bd/pages/notices",
+    "gov": "https://bangladesh.gov.bd/",
+    "city": "https://dss.gov.bd/pages/static-pages/6922dc96933eb65569e11207",
+    "info": "https://dss.gov.bd/pages/static-pages/old-age-allowance-46bea6-6922dcb2933eb65569e11974",
+    "rules": "https://dss.gov.bd/pages/laws",
+    "forms": "https://dss.gov.bd/pages/forms",
+    "charter": "https://dss.gov.bd/pages/office-citizen-charters/6922d8a3933eb65569df9766",
+    "rti": "https://dss.gov.bd/pages/static-pages/6922df74933eb65569e22137",
+    "feedback": "https://dss.gov.bd/views/feedback",
+    "news": "https://dss.gov.bd/pages/news/",
+    "sitemap": "https://dss.gov.bd/views/sitemap",
+    "tracking": "https://dss.bhata.gov.bd/application-tracking"
+  },
+  "stat": "https://dss.gov.bd/pages/static-pages/",
+  "services": [
+    [
+      "elder",
+      "বয়স্ক ভাতা",
+      "প্রবীণ নাগরিকদের জন্য",
+      "action",
+      0,
+      "detail",
+      "old age pension elderly senior allowance boishko boyosko বয়স্ক বৃদ্ধ প্রবীণ পেনশন"
+    ],
+    [
+      "disability",
+      "প্রতিবন্ধী ভাতা",
+      "প্রতিবন্ধী ব্যক্তিদের জন্য",
+      "sea",
+      1,
+      "https://dss.gov.bd/pages/static-pages/6922e03c933eb65569e261fc",
+      "disability disabled প্রতিবন্ধী সুবর্ণ"
+    ],
+    [
+      "health",
+      "চিকিৎসা সহায়তা",
+      "গুরুতর রোগের চিকিৎসায়",
+      "red",
+      2,
+      "https://dss.gov.bd/pages/static-pages/6922dc97933eb65569e1122e",
+      "চিকিৎসা ক্যান্সার লিভার কিডনি কিডনী হৃদরোগ থ্যালাসেমিয়া লিউকেমিয়া প্যারালাইসিস medical health cancer kidney liver heart thalassemia paralysis leukaemia leukemia dialysis"
+    ],
+    [
+      "school",
+      "শিক্ষা উপবৃত্তি",
+      "প্রতিবন্ধী শিক্ষার্থীদের জন্য",
+      "iris",
+      1,
+      "https://dss.gov.bd/pages/static-pages/6922dbbc933eb65569e0c2ce",
+      "education উপবৃত্তি stipend scholarship প্রতিবন্ধী disability disabled"
+    ],
+    [
+      "hand",
+      "বিধবা ও স্বামী নিগৃহীতা ভাতা",
+      "",
+      "amber",
+      0,
+      "https://dss.gov.bd/pages/static-pages/allowance-for-the-widow-and-husband-deserted-e986e5-6922de9e933eb65569e1c133",
+      "বিধবা widow"
+    ],
+    [
+      "family",
+      "সরকারি শিশু পরিবার",
+      "",
+      "action",
+      3,
+      "https://dss.gov.bd/pages/static-pages/6922dbda933eb65569e0d015",
+      "শিশু orphan child"
+    ],
+    [
+      "office",
+      "হাসপাতাল সমাজসেবা",
+      "",
+      "sea",
+      2,
+      "https://dss.gov.bd/pages/static-pages/6922ddcb933eb65569e164c9",
+      "hospital"
+    ],
+    [
+      "hand",
+      "অনগ্রসর জনগোষ্ঠীর জীবনমান উন্নয়ন",
+      "",
+      "action",
+      0,
+      "https://dss.gov.bd/pages/static-pages/অনগ্রসর-জনগোষ্ঠীসমূহের-জীবনমান-উন্নয়ন-কার্যক্রম-চা-শ্রমিক-বেদে-অনগ্রসর-ও-হিজড়া-জনগোষ্ঠী২০২৫-২০২৬-অর্থবছর-হতে-luoy2q-6a7afde23972ccee79d63110",
+      "চা শ্রমিক বেদে হিজড়া tea workers hijra bede"
+    ],
+    [
+      "hand",
+      "শান্তি নিবাস",
+      "",
+      "action",
+      0,
+      "https://dss.gov.bd/pages/static-pages/6922ddbe933eb65569e16164",
+      "প্রবীণ নিবাস বৃদ্ধাশ্রম old home senior elderly"
+    ],
+    [
+      "hand",
+      "পল্লী সমাজসেবা",
+      "",
+      "action",
+      0,
+      "https://dss.gov.bd/pages/static-pages/6922e10e933eb65569e29e9a",
+      "আরএসএস rss"
+    ],
+    [
+      "hand",
+      "পল্লী মাতৃকেন্দ্র",
+      "",
+      "action",
+      0,
+      "https://dss.gov.bd/pages/static-pages/6922df3e933eb65569e20cd7",
+      "আরএমসি rmc"
+    ],
+    [
+      "hand",
+      "শহর সমাজসেবা কার্যক্রম",
+      "",
+      "action",
+      0,
+      "https://dss.gov.bd/pages/static-pages/6922df93933eb65569e22d90",
+      "ইউসিডি ucd"
+    ],
+    [
+      "disability",
+      "প্রতিবন্ধিতা শনাক্তকরণ",
+      "",
+      "sea",
+      1,
+      "https://dss.gov.bd/pages/static-pages/6922dd3f933eb65569e141b2",
+      "প্রতিবন্ধী পরিচয়পত্র কার্ড dis disability card"
+    ],
+    [
+      "disability",
+      "প্রতিবন্ধী ব্যক্তিদের প্রশিক্ষণ",
+      "",
+      "sea",
+      1,
+      "https://dss.gov.bd/pages/static-pages/6922e145933eb65569e2b376",
+      "disability disabled"
+    ],
+    [
+      "disability",
+      "দৃষ্টিপ্রতিবন্ধী শিক্ষার্থীদের সমন্বিত শিক্ষা",
+      "",
+      "sea",
+      1,
+      "https://dss.gov.bd/pages/static-pages/6922dbc9933eb65569e0c8b7",
+      "blind school ব্রেইল"
+    ],
+    [
+      "disability",
+      "দৃষ্টি, বাক ও শ্রবণপ্রতিবন্ধী বিদ্যালয়",
+      "",
+      "sea",
+      1,
+      "https://dss.gov.bd/pages/static-pages/6922e0e5933eb65569e2911a",
+      "শিক্ষা deaf blind disability"
+    ],
+    [
+      "disability",
+      "জাতীয় বিশেষ শিক্ষা কেন্দ্র",
+      "",
+      "sea",
+      1,
+      "https://dss.gov.bd/pages/static-pages/6922dccb933eb65569e12151",
+      "ncse"
+    ],
+    [
+      "disability",
+      "বুদ্ধিপ্রতিবন্ধী শিশুদের প্রতিষ্ঠান",
+      "",
+      "sea",
+      1,
+      "https://dss.gov.bd/pages/static-pages/6922ddf7933eb65569e17581",
+      "special needs"
+    ],
+    [
+      "health",
+      "হাসপাতাল সমাজসেবা কর্মকর্তাদের তালিকা",
+      "",
+      "red",
+      2,
+      "https://dss.gov.bd/pages/static-pages/জেলা-পর্যায়ে-সকল-হাসপাতাল-সমাজসেবা-অফিসারের-তালিকা-ও-যোগাযোগের-b5db1f-6922df36933eb65569e209df",
+      "hospital officer directory ফোন যোগাযোগ"
+    ],
+    [
+      "health",
+      "বিনামূল্যে চিকিৎসা কর্মসূচি",
+      "",
+      "red",
+      2,
+      "https://dss.gov.bd/pages/static-pages/6922dffe933eb65569e24f62",
+      "৩০% free medical health care"
+    ],
+    [
+      "family",
+      "ছোটমণি নিবাস",
+      "",
+      "iris",
+      3,
+      "https://dss.gov.bd/pages/static-pages/6922e062933eb65569e26ca7",
+      "শিশু infant"
+    ],
+    [
+      "family",
+      "দিবাকালীন শিশুযত্ন কেন্দ্র",
+      "",
+      "iris",
+      3,
+      "https://dss.gov.bd/pages/static-pages/6922dd73933eb65569e15175",
+      "daycare childcare ডে কেয়ার শিশু যত্ন"
+    ],
+    [
+      "family",
+      "দুস্থ শিশুদের প্রশিক্ষণ ও পুনর্বাসন",
+      "",
+      "iris",
+      3,
+      "https://dss.gov.bd/pages/static-pages/6922dc71933eb65569e10681",
+      "child"
+    ],
+    [
+      "family",
+      "ক্যাপিটেশন গ্রান্ট",
+      "",
+      "iris",
+      3,
+      "https://dss.gov.bd/pages/static-pages/6922dbf5933eb65569e0da7b",
+      "এতিমখানা orphan"
+    ],
+    [
+      "family",
+      "শিশু সুরক্ষা ও হেল্পলাইন ১০৯৮",
+      "",
+      "iris",
+      3,
+      "https://dss.gov.bd/pages/static-pages/6922e03e933eb65569e2629f",
+      "ফোন সহায়তা cspb"
+    ],
+    [
+      "family",
+      "সমন্বিত শিশু পুনর্বাসন কেন্দ্র",
+      "",
+      "iris",
+      3,
+      "https://dss.gov.bd/pages/static-pages/6922e150933eb65569e2b770",
+      "child"
+    ],
+    [
+      "family",
+      "রোহিঙ্গা শিশু সুরক্ষা",
+      "",
+      "iris",
+      3,
+      "https://dss.gov.bd/pages/static-pages/6922df0d933eb65569e1f7f6",
+      "child"
+    ],
+    [
+      "family",
+      "শিশু উন্নয়ন কেন্দ্র",
+      "",
+      "iris",
+      3,
+      "https://dss.gov.bd/pages/static-pages/6922df6a933eb65569e21d9a",
+      "child"
+    ],
+    [
+      "school",
+      "দগ্ধ ও প্রতিবন্ধী ব্যক্তিদের পুনর্বাসন",
+      "",
+      "amber",
+      4,
+      "https://dss.gov.bd/pages/static-pages/6922dfe3933eb65569e24833",
+      "burn injury disability"
+    ],
+    [
+      "school",
+      "ভিক্ষাবৃত্তি থেকে পুনর্বাসন",
+      "",
+      "amber",
+      4,
+      "https://dss.gov.bd/pages/static-pages/6922e027933eb65569e25bb1",
+      "ভিক্ষুক"
+    ],
+    [
+      "school",
+      "শারীরিক প্রতিবন্ধী ব্যক্তিদের বৃত্তিমূলক প্রশিক্ষণ",
+      "",
+      "amber",
+      4,
+      "https://dss.gov.bd/pages/static-pages/6922db79933eb65569e0a4d3",
+      "disability"
+    ],
+    [
+      "school",
+      "কারিগরি প্রশিক্ষণ কেন্দ্র",
+      "",
+      "amber",
+      4,
+      "https://dss.gov.bd/pages/static-pages/6922deaa933eb65569e1c775",
+      "কারিগরী"
+    ],
+    [
+      "school",
+      "দক্ষতা উন্নয়ন প্রশিক্ষণ",
+      "",
+      "amber",
+      4,
+      "https://dss.gov.bd/pages/static-pages/6922df58933eb65569e21595",
+      "skill training"
+    ],
+    [
+      "school",
+      "সুরক্ষাবঞ্চিত মেয়েদের প্রশিক্ষণ ও পুনর্বাসন",
+      "",
+      "amber",
+      4,
+      "https://dss.gov.bd/pages/static-pages/6922dcb0933eb65569e1191c",
+      "নারী"
+    ],
+    [
+      "school",
+      "সেফহোম ও সরকারি আশ্রয়কেন্দ্র",
+      "",
+      "amber",
+      4,
+      "https://dss.gov.bd/pages/static-pages/6922dc07933eb65569e0e064",
+      "আশ্রয় shelter"
+    ],
+    [
+      "school",
+      "প্রবেশন ও আফটার কেয়ার",
+      "",
+      "amber",
+      4,
+      "https://dss.gov.bd/pages/static-pages/6922de0f933eb65569e17ec5",
+      "after care"
+    ],
+    [
+      "doc",
+      "সকল ফরম",
+      "",
+      "sea",
+      5,
+      "https://dss.gov.bd/pages/forms",
+      "ফর্ম ডাউনলোড download"
+    ],
+    [
+      "doc",
+      "ভাতার অনলাইন আবেদন",
+      "",
+      "sea",
+      5,
+      "https://dss.bhata.gov.bd/online-application",
+      "আবেদন পোর্টাল ভাতা online application benefits"
+    ],
+    [
+      "doc",
+      "চিকিৎসা সহায়তার আবেদন ফরম",
+      "",
+      "sea",
+      5,
+      "https://dss.gov.bd/pages/forms/ক্যান্সার-কিডনি-লিভার-সিরোসিস-স্ট্রোকে-প্যারালাইজড-জন্মগত-হৃদরোগ-এবং-থ্যালাসেমিয়ায়-আক্রান্ত-রোগীদের-আর্থিক-সহায়তা-আবেদন-ফরম-nlibj9-69ed9918fec635b1a07afe7a",
+      "কিডনি কিডনী ক্যান্সার লিভার থ্যালাসেমিয়া হৃদরোগ চিকিৎসা ফর্ম kidney cancer liver thalassemia heart medical forms"
+    ],
+    [
+      "doc",
+      "প্রতিবন্ধিতা নিবন্ধনের আবেদন",
+      "",
+      "sea",
+      5,
+      "https://www.dis.gov.bd/",
+      "প্রতিবন্ধী পরিচয়পত্র কার্ড disability identification card dis online"
+    ],
+    [
+      "doc",
+      "দক্ষতা উন্নয়ন প্রশিক্ষণে আবেদন",
+      "",
+      "sea",
+      5,
+      "https://dss.nise.gov.bd/",
+      "online application skill"
+    ],
+    [
+      "doc",
+      "স্বেচ্ছাসেবী সংস্থা নিবন্ধন",
+      "",
+      "sea",
+      5,
+      "https://dss.gov.bd/pages/static-pages/6922e034933eb65569e25fc7",
+      "ngo registration organization এনজিও"
+    ],
+    [
+      "doc",
+      "তথ্য প্রাপ্তির আবেদন ফরম",
+      "",
+      "sea",
+      5,
+      "https://dss.gov.bd/pages/static-pages/6922df1b933eb65569e1fe7b",
+      "তথ্য অধিকার ফর্ম rti"
+    ],
+    [
+      "doc",
+      "অধিদপ্তরের ই-সেবা",
+      "",
+      "sea",
+      5,
+      "https://dss.gov.bd/pages/internal-eservices",
+      "online services ইসেবা"
+    ],
+    [
+      "office",
+      "নোটিশ বোর্ড",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/notices",
+      "বিজ্ঞপ্তি notice circular"
+    ],
+    [
+      "office",
+      "নিয়োগ বিজ্ঞপ্তি",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/notification-circulars",
+      "চাকরি jobs career নিয়োগ vacancy"
+    ],
+    [
+      "office",
+      "খবর",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/news/",
+      "সংবাদ"
+    ],
+    [
+      "office",
+      "প্রেস বিজ্ঞপ্তি",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/press-releases",
+      "সংবাদ"
+    ],
+    [
+      "office",
+      "দরপত্র",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/tenders",
+      "টেন্ডার procurement"
+    ],
+    [
+      "office",
+      "সেবা প্রদান প্রতিশ্রুতি",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/office-citizen-charters/6922d8a3933eb65569df9766",
+      "সিটিজেন চার্টার citizen charter"
+    ],
+    [
+      "office",
+      "তথ্য অধিকার",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/static-pages/6922df74933eb65569e22137",
+      "rti"
+    ],
+    [
+      "office",
+      "অভিযোগ ও আপিল কর্মকর্তা",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/grievance-redressal-officers",
+      "অভিযোগ প্রতিকার grs"
+    ],
+    [
+      "office",
+      "অনলাইনে অভিযোগ",
+      "",
+      "action",
+      6,
+      "https://grs.gov.bd/",
+      "অভিযোগ প্রতিকার grs grievance"
+    ],
+    [
+      "office",
+      "মতামত দিন",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/views/feedback",
+      "পরামর্শ"
+    ],
+    [
+      "office",
+      "কর্মকর্তাদের তালিকা",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/officers",
+      "staff কর্মকর্তাবৃন্দ email"
+    ],
+    [
+      "office",
+      "কর্মচারীদের তালিকা",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/views/staff-list",
+      "employees"
+    ],
+    [
+      "office",
+      "যোগাযোগের ঠিকানা",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/static-pages/6922dea5933eb65569e1c4ce",
+      "সদর দপ্তর headquarters phone ফোন"
+    ],
+    [
+      "office",
+      "বার্ষিক প্রতিবেদন",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/annual-reports",
+      "report"
+    ],
+    [
+      "office",
+      "বার্ষিক বাজেট",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/static-pages/6922dc78933eb65569e108b0",
+      "finance"
+    ],
+    [
+      "office",
+      "উন্নয়ন প্রকল্প",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/static-pages/6922db9b933eb65569e0b3fd",
+      "project"
+    ],
+    [
+      "office",
+      "আইন",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/laws",
+      "আইন বিধি rules legal"
+    ],
+    [
+      "office",
+      "নীতিমালা",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/policies",
+      "policy guidelines"
+    ],
+    [
+      "office",
+      "সাইট ম্যাপ",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/views/sitemap",
+      "site map"
+    ],
+    [
+      "office",
+      "শর্তাবলি",
+      "",
+      "action",
+      6,
+      "https://dss.gov.bd/pages/static-pages/6922e142933eb65569e2b29d",
+      "conditions"
+    ],
+    [
+      "clock",
+      "ভাতার আবেদনের অবস্থা",
+      "",
+      "sea",
+      5,
+      "https://dss.bhata.gov.bd/application-tracking",
+      "আবেদন ট্র্যাকিং ট্র্যাক করুন স্ট্যাটাস সর্বশেষ অবস্থা ভাতা ভাতার আবেদন স্থিতি কোথায় track my allowance application status tracking id"
+    ]
+  ],
+  "offices": [
+    [
+      "ঢাকা",
+      "6922de7e933eb65569e1b036"
+    ],
+    [
+      "চট্টগ্রাম",
+      "6922dd57933eb65569e149a7"
+    ],
+    [
+      "রাজশাহী",
+      "6922de80933eb65569e1b142"
+    ],
+    [
+      "খুলনা",
+      "6922df2d933eb65569e205f1"
+    ],
+    [
+      "বরিশাল",
+      "6922df92933eb65569e22d72"
+    ],
+    [
+      "সিলেট",
+      "6922df14933eb65569e1fb52"
+    ],
+    [
+      "রংপুর",
+      "6922e144933eb65569e2b31a"
+    ],
+    [
+      "ময়মনসিংহ",
+      "6922e060933eb65569e26bf9"
+    ]
+  ],
+  "bulletins": [
+    [
+      "২১ ডিসেম্বর ২০২৬",
+      "ব্রেইল প্রেসের কর্মকর্তার অবসরোত্তর ছুটি ও লাম্পগ্র্যান্ট মঞ্জুর",
+      "জনাব-আবু-তারেক-মোঃ-জহিরুল-ইসলাম-ম্যানেজার-কাম-ফোরম্যান-ব্রেইল-প্রেস-সমাজসেবা-অধিদপ্তর-টঙ্গী-গাজীপুর-এর-অবসরোত্ত-পিআরএল-ছুটিসহ-লাম্পগ্র্যান্ট-মঞ্জুর-fnux7j-6b28d2693c874628402dcb12"
+    ],
+    [
+      "২১ ডিসেম্বর ২০২৬",
+      "৩ জন কর্মকর্তার শ্রান্তি ও বিনোদন ছুটি এবং ভাতা মঞ্জুর (২৬৯)",
+      "৩-জন-কর্মকর্তার-শ্রান্তি-ও-বিনোদনছুটিসহ-ভাতা-মঞ্জুর২৬৯-841mwn-6b28c13e8278e9d880752453"
+    ],
+    [
+      "২১ ডিসেম্বর ২০২৬",
+      "অবসরজনিত সাধারণ ভবিষ্য তহবিলের চূড়ান্ত পাওনা মঞ্জুর (১১৮)",
+      "অবসরজনিত-কারণে-সাধারণ-ভবিষ্য-তহবিলে-জমাকৃত-সমুদয়-অর্থ-চূড়ান্ত-পাওনা-পরিশোধের-মঞ্জরি-প্রদান১১৮-ulnr8k-6b28d80d751b170d6a6fdaa5"
+    ]
+  ],
+  "prompts": [
+    [
+      "আবেদনকারীর বয়স কি নিচের শর্ত পূরণ করে?",
+      "পুরুষের বয়স অন্তত ৬৫ বছর এবং নারীর বয়স অন্তত ৬২ বছর হতে হবে।"
+    ],
+    [
+      "আবেদনকারীর বার্ষিক গড় আয় কি ৪৫,০০০ টাকা বা কম?",
+      "শুধু আবেদনকারীর নিজের আয় হিসাব করুন।"
+    ],
+    [
+      "আবেদনকারী কি বাংলাদেশের নাগরিক ও সংশ্লিষ্ট এলাকার স্থায়ী বাসিন্দা?",
+      "যে এলাকা থেকে আবেদন করবেন, সেই এলাকার স্থায়ী বাসিন্দা হতে হবে।"
+    ],
+    [
+      "আবেদনকারীর জাতীয় পরিচয়পত্র বা জন্মনিবন্ধন নম্বর আছে কি?",
+      "এখানে কোনো নম্বর লিখতে হবে না। যেকোনো একটি থাকলেই চলবে।"
+    ],
+    [
+      "আবেদনকারী কি অন্য কোনো নিয়মিত ভাতা বা অনুদান পান?",
+      "সরকারি পেনশন, দুস্থ নারীর ভিজিডি কার্ড বা সরকারি ও বেসরকারি সংস্থার নিয়মিত আর্থিক সহায়তাও এর মধ্যে পড়ে।"
+    ]
+  ],
+  "groups": [
+    "ভাতা ও সহায়তা",
+    "প্রতিবন্ধী সেবা",
+    "চিকিৎসা",
+    "শিশু ও পরিবার",
+    "প্রশিক্ষণ ও পুনর্বাসন",
+    "ফরম ও আবেদন",
+    "তথ্য ও যোগাযোগ"
+  ]
+}

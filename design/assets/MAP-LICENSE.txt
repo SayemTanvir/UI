@@ -1,0 +1,11 @@
+Bangladesh district boundaries (2020) by Bangladesh Bureau of Statistics
+(BBS) and OCHA ROAP, via geoBoundaries gbOpen, BGD-ADM2-16705992.
+https://www.geoboundaries.org/api/current/gbOpen/BGD/ADM2/
+https://data.humdata.org/dataset/administrative-boundaries-of-bangladesh-as-of-2015
+Creative Commons Attribution 3.0 IGO
+https://creativecommons.org/licenses/by/3.0/igo/
+
+Adapted for the DSS user interface concept. The outlines were simplified,
+projected and grouped by division. District labels and interior marker
+points were added. Markers identify areas, not individual office locations.
+No endorsement is implied.

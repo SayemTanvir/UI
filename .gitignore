@@ -1,0 +1,44 @@
+# Local handoff files, drafts and generated competition materials
+/output/
+/research/
+/tmp/
+/LOCAL-HANDOFF.md
+/design/prototype/connect.figma.js
+/design/prototype/screens.json
+/scripts/package_pdf.py
+/scripts/research.py
+
+# Office phone numbers, emails, official photography and unused drafts
+/design/assets/contacts.json
+/design/assets/official*.jpg
+/design/assets/highlights/*.jpg
+/design/assets/river.png
+/design/assets/bd.geojson
+/design/assets/RIVER-ART.md
+
+# Local configuration and secrets
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.log
+*.bak
+*.zip
+*.fig
+*.pdf
+*.mp4
+*.har
+*credentials*.json
+*token*.json
+*.local.*
+*.sqlite*
+__pycache__/
+.venv/
+venv/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

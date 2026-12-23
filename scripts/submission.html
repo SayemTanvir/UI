@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Entry review · DSS citizen services</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f0;color:#163e36;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:30px 4%}
+header,.row,nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.row{justify-content:space-between}
+h1,h2,p{margin:0}h1{letter-spacing:-.03em;font-size:clamp(26px,4vw,37px)}h2{font-size:20px}
+header p{color:#4a615c;font-size:15px}
+.actions a,select,button{font:600 15px system-ui;min-height:44px;padding:9px 14px;border-radius:10px;border:1px solid #99b5ab;background:white;color:#094f41;cursor:pointer;text-decoration:none}
+.actions a:first-child,button[aria-pressed=true]{background:#075346;color:white;border-color:#075346}
+a{color:#005745;text-underline-offset:3px}
+.actions a:hover,button:hover{box-shadow:0 0 0 2px #98b4a6}
+:focus-visible{outline:3px solid #295bb1;outline-offset:3px}
+.layout{display:grid;grid-template-columns: minmax(0,1fr) minmax(330px,36%);gap:26px;margin-top:24px}
+section,aside{padding:20px;border:1px solid #d8e3dd;border-radius:18px;background:white;align-self:start}
+nav{gap:6px}.window{background:#e3ece8;border-radius:9px;max-height:66vh;overflow:auto;margin:15px 0;scrollbar-gutter:stable both-edges}
+img{display:block;width:100%;height:auto;margin:auto}
+.window[data-mobile=true] img{max-width:390px}
+aside p,section p,footer{font-size:14px;color:#465e57}
+aside p{margin-top:12px}output{font-weight:650;background:#ffdf94;border-radius:8px;padding:4px 10px;font-size:14px}
+label{display:flex;align-items:start;gap:12px;cursor:pointer;padding:15px 0;border-bottom:1px solid #e0ebe6}
+label b{display:block;margin-bottom:3px}
+label span{font-size:15px}
+input{width:21px;height:21px;margin:2px 0 0;flex:none;accent-color:#075346}
+footer{margin-top:18px}
+@media(max-width:860px){.layout{grid-template-columns:1fr;gap:14px}main{padding:18px 12px}section,aside{padding:14px}select{max-width:100%}}
+</style>
+<main>
+<header><div><h1>Review your DSS entry</h1><p>Four screens · Bangla · Department of Social Services</p></div>
+<div class="actions"><a href="DSS-Citizen-Services.fig" download>Save .fig backup</a><a href="pdf/DSS-Citizen-Services.pdf" target="_blank" rel="noopener">Open PDF</a>
+<a href="DSS-Interactive.html" target="_blank" rel="noopener">Try website</a></div></header>
+<div class="layout">
+<section aria-label="Compare local exports">
+<div class="row"><select aria-label="Screen">
+<option>01 · Home / desktop</option><option>02 · Home / mobile</option>
+<option>03 · Allowance / desktop</option><option>04 · Allowance / mobile</option></select>
+<nav aria-label="Preview format"><button aria-pressed="true">.fig preview</button><button aria-pressed="false">PDF preview</button></nav></div>
+<div class="window" tabindex="0" role="region" aria-label="Scrollable design preview"><img alt=""></div>
+<p>The editable file reopened locally in OpenPencil with {{COUNT}} text layers and {{IMAGES}} images. Compare with the final Figma file. Fonts, crops and ornaments may differ.</p>
+</section>
+<aside><div class="row"><h2>Before you submit</h2><output aria-live="polite">0 / 5</output></div>
+<label><input type="checkbox"><span><b>Check eligibility and authorship</b>Confirm your student or registered freelancer status. Ask the organizers how the own-work rule applies to substantial AI assistance and check rights to official photos.</span></label>
+<label><input type="checkbox"><span><b>Open the revised file</b>Check that the mobile allowance card has three numbered links. If you need a separate copy, import the .fig backup into your Figma drafts.</span></label>
+<label><input type="checkbox"><span><b>Compare all four designs</b>Check the Bangla headings, district label, portraits and checklist against the PDF. Select text in Figma to confirm you can edit it.</span></label>
+<label><input type="checkbox"><span><b>Test view access</b>Set sharing to Anyone with the link and Can view. Open the new link in a signed-out browser and check all four frames appear without an access request.</span></label>
+<label><input type="checkbox"><span><b>Prepare the entry</b>Use the single four-page PDF and the verified Figma link. Double-check your registration and contact details on the official portal.</span></label>
+<p>These checks are for this tab only. Nothing is sent or submitted.</p>
+<p><a href="https://challenge.gov.bd/bn/challenges/uichallenge" target="_blank" rel="noopener">Competition brief</a> · <a href="https://help.figma.com/hc/en-us/articles/360041003114-Import-files-to-the-file-browser" target="_blank" rel="noopener">Import guide</a> · <a href="https://help.figma.com/hc/en-us/articles/360040531773-Share-files-and-prototypes" target="_blank" rel="noopener">Sharing guide</a></p>
+</aside></div>
+<footer>Local review copy. The working interactions are in the website. Keep this page with the exported files.</footer>
+</main>
+<script>
+const pictures={{PREVIEWS}};
+const choose=document.querySelector('select'),formats=[...document.querySelectorAll('button')];
+const scrollBox=document.querySelector('.window'),picture=scrollBox.querySelector('img');
+let format=0;
+function show(reset){
+ const i=choose.selectedIndex;
+ const offset=reset?0:scrollBox.scrollTop/Math.max(scrollBox.scrollHeight,1);
+ scrollBox.dataset.mobile=String(i%2===1);
+ picture.alt=choose.value+' · '+formats[format].textContent;
+ picture.onload=()=>scrollBox.scrollTop=offset*scrollBox.scrollHeight;
+ picture.src='data:image/png;base64,'+pictures[i][format];
+ formats.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===format)));
+}
+formats.forEach((button,n)=>button.onclick=()=>{format=n;show(false)});
+choose.onchange=()=>show(true);
+const tasks=[...document.querySelectorAll('input')];
+function update(){document.querySelector('output').value=tasks.filter(e=>e.checked).length+' / '+tasks.length}
+tasks.forEach(e=>e.onchange=update);
+update();show(true);
+</script>
+</html>

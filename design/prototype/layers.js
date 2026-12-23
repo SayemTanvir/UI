@@ -28,10 +28,20 @@
   node.setAttribute('width',box.width);node.setAttribute('height',box.height);
   return node.outerHTML
  }
+ const names={
+   'mast':'Department and navigation','hero':'Find a service','artwork':'Citizen portrait',
+   'land':'Harvest landscape','popular':'Popular services','benefit':'Old age allowance',
+   'allowance-path':'Eligibility, preparation and application','inline-finder':'Find a local office',
+   'highlights':'Ministry photo gallery','news':'Application status and helplines',
+   'leaders':'Leadership','allowance':'Allowance and monthly rate','guide-bar':'Section links',
+   'information':'Allowance guide','limits':'Age and income','proof':'Preparation checklist',
+   'procedure':'How to apply','apply':'Eligibility check and portal','faq':'Common questions',
+   'office':'Local support','after-apply':'Track an application','skyline':'DSS skyline'
+  };
  function shape(e){
   const r=e.getBoundingClientRect(),s=getComputedStyle(e);
   if(s.visibility==='hidden'||s.display==='none'||parseFloat(s.opacity)===0||e.matches('script,.skip,.disclaimer,.motion,.sr-location,.event-size,details:not([open]) p,template'))return null;
-  const name=e.getAttribute('class')?.split(' ')[0]||e.localName;
+  const name=[...e.classList].map(c=>names[c]).find(Boolean)||e.classList[0]||e.localName;
   if(e instanceof SVGElement){
    const result={...rect(r),name,svg:vector(e),children:[]};
    for(const el of e.querySelectorAll('text:not(.obscured)')){
@@ -51,6 +61,14 @@
   obj.clip=['clip','hidden'].includes(s.overflowX);
   if(e.matches('img')){
     obj.image=e.currentSrc;
+    // Preserve the department skyline's CSS tint as a separate image fill.
+    if(s.filter!=='none'){
+      const canvas=document.createElement('canvas');
+      canvas.width=e.naturalWidth;canvas.height=e.naturalHeight;
+      const ctx=canvas.getContext('2d');
+      ctx.filter=s.filter;ctx.drawImage(e,0,0);
+      obj.image=canvas.toDataURL()
+    }
     obj.name=e.alt||name;
     obj.stretch=e.matches('.paddy');
     obj.curve=e.matches('.portrait img');
@@ -65,6 +83,7 @@
   });
   for(const pseudo of ['::before','::after']){
    const st=getComputedStyle(e,pseudo);
+   if(st.display==='none')continue;
    if(st.content!=='""' && st.content!=="''")continue;
    const w=parseFloat(st.width),h=parseFloat(st.height);
    if(!(w>0&&h>0))continue;
@@ -75,13 +94,19 @@
    else if(e.matches('.map-marker')){layer.x=r.x-root.x-w/2;layer.y=r.y-root.y-h/2}
    else if(e.matches('.event-tag'))layer.y+=(obj.h-h)/2;
    else if(e.matches('.current'))layer.y+=obj.h-h;
+   else if(e.matches('.allowance-path li')){
+    // Use short separate stitches so a dash is editable even in the native file.
+    const start=obj.x+obj.w-parseFloat(st.right)-w;
+    for(let k=0;k<w;k+=10)children.push({name:'Stitch',x:start+k,y:obj.y+parseFloat(st.top),w:Math.min(6,w-k),h:2,fill:color(st.borderTopColor)});
+    continue
+   }
    else if(e.matches('.steps li')){layer.x+=parseFloat(st.left);layer.y+=parseFloat(st.top);layer.w=2;layer.fill=color(st.borderLeftColor)}
    else continue;
    children.push(layer)
   }
   const addLine=(v,box,placeholder=false)=>{
    if(!v.trim()||!box.width)return;
-   children.push({...rect(box),v:v.trim(),font:parseFloat(s.fontSize),bold:Number(s.fontWeight),fill:color(placeholder?'rgb(82,105,99)':s.color)})
+   children.push({...rect(box),v:v.trim(),underline:s.textDecorationLine.includes('underline'),font:parseFloat(s.fontSize),bold:Number(s.fontWeight),fill:color(placeholder?'rgb(82,105,99)':s.color)})
   };
   if(e.matches('input'))addLine(e.value||e.placeholder,r,!e.value);
   for(const child of e.childNodes){

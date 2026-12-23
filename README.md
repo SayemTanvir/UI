@@ -17,7 +17,7 @@ Open `output/DSS-Interactive.html` in Chrome or Edge. The preview includes its o
 
 - Select **আমার জন্য কোন সেবা?** or **Find my services**. Choose whom you are helping, select one or more needs, and review the suggested routes.
 - Search for **বয়স্ক ভাতার আবেদন** or **old age application**. Open the allowance page and try **Not sure** during the five-question check. The selection committee makes the final decision.
-- The three numbered questions beside the gallery open eligibility, preparation and application instructions. On the service page, completing the checklist reveals the next step. The same three destinations are linked in the four-page PDF.
+- The featured old age allowance card puts eligibility, documents and application steps above the map and gallery. Each numbered link opens the corresponding section. On the service page, completing the checklist reveals the next step. The same three destinations are linked in the four-page PDF.
 - Select **Office notices** beneath the helplines to see the administrative updates or open the full notice board.
 - Look for **Bhanga** to see the Faridpur district marker. The public build uses place names and official directory links. It does not redistribute the department’s bulk list of telephone numbers and email addresses.
 - Use the language, theme and reading controls to try different accessibility settings. The gallery supports the keyboard, touch input, manual pause and reduced motion.
@@ -45,6 +45,17 @@ python scripts/test_highlights.py
 ```
 
 To recreate the four desktop and mobile screens locally, run `python scripts/river_pdf.py`, then `python scripts/export_design.py` and `python scripts/test_importer.py`. The latter simulates the Figma API. Review the actual frames in Figma before sharing. The exports illustrate a Bhanga office search and one completed preparation item. The interactive checklist starts empty. Local outputs and working notes are excluded from version control.
+
+### Optional editable file and entry review
+
+After the exports above, use Node 24 and npm to build a local Figma Design file with [OpenPencil](https://openpencil.dev/reference/file-format).
+
+```sh
+npm install --prefix tmp/native-fig --ignore-scripts --no-fund --no-audit @open-pencil/core@0.18.0
+node scripts/native_fig.mjs
+```
+
+The script builds a fresh document, reopens the saved bytes, checks the four frame sizes and text runs, and renders all four screens. Open `output/DSS-Submission.html` to switch between the local .fig and PDF previews. Import `output/DSS-Citizen-Services.fig` into Figma and verify text, imagery and signed-out link access there. The local checks cannot verify the live file. Keep the earlier draft until you have compared all four frames.
 
 ## Sources and attribution
 

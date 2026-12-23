@@ -24,6 +24,10 @@ with pdf.open(dst/'pdf/DSS-Citizen-Services.pdf') as doc:
         if i<2:
             offsets=sorted(set(round(link['to'].y) for link in page.get_links() if link.get('page')==i+2))
             assert len(offsets)==3 and offsets[0]==0,offsets
+            benefit_links=[l for l in page.get_links() if l.get('page')==i+2]
+            assert len(benefit_links)==4
+            assert all(l['from'].y1/.75<=(844 if i else 900) for l in benefit_links)
+            assert 'Eligibility, preparation and application' in json.dumps(screen)
             assert any(link.get('uri','').endswith('/pages/notices') for link in page.get_links())
         if i>=2:
             assert '১ / ৩' in json.dumps(screen,ensure_ascii=False)

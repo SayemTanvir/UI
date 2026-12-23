@@ -80,15 +80,14 @@ const allowanceRoutes=['#detail','#detail/documents','#detail/apply'];
 const allowanceRoute=()=>allowanceRoutes.indexOf(location.hash);
 const sectionNumber=n=>'<span class="step-number" aria-hidden="true">'+num(n)+'</span>';
 function allowanceGuide(){
- const questions=[
-  [t('কারা ভাতা পেতে পারেন?'),bilingual('বয়স ও আয়ের শর্ত মিলিয়ে দেখুন','Check the age and income requirements')],
-  [bilingual('কী কী লাগবে?','What do I need?'),bilingual('বয়সের প্রমাণ, পরিচিতি নম্বর ও যোগাযোগের তথ্য','Proof of age, ID number and contact details')],
-  [t('কীভাবে আবেদন করবেন?'),bilingual('আবেদনের ধাপ ও সরকারি পোর্টাল দেখুন','See the steps and the official portal')]
+ const steps=[
+  [bilingual('যোগ্যতা','Eligibility'),t('কারা ভাতা পেতে পারেন?')],
+  [bilingual('কী লাগবে?','Documents'),bilingual('আবেদনের জন্য কী কী লাগবে?','What do I need to apply?')],
+  [bilingual('আবেদনের ধাপ','How to apply'),t('কীভাবে আবেদন করবেন?')]
  ];
- return '<nav class="allowance-path" aria-labelledby="path-title"><h2 id="path-title">'+
-  bilingual('বয়স্ক ভাতার আবেদন','Applying for old age allowance')+'</h2><ol>'+
-  questions.map(([question,description],i)=>'<li><a id="path-'+i+'" data-step="'+i+'" href="'+allowanceRoutes[i]+'">'+
-   sectionNumber(i+1)+'<span><b>'+question+'</b><small>'+description+'</small></span>'+ico('right',20)+'</a></li>').join('')+
+ return '<nav class="allowance-path" aria-label="'+bilingual('বয়স্ক ভাতার আবেদন','Applying for old age allowance')+'"><ol>'+
+  steps.map(([label,question],i)=>'<li><a id="path-'+i+'" data-step="'+i+'" href="'+allowanceRoutes[i]+'" aria-label="'+
+   label+' — '+question+'" title="'+question+'">'+sectionNumber(i+1)+'<b>'+label+'</b></a></li>').join('')+
   '</ol></nav>'
 }
 function openAllowanceSection(i){

@@ -1,5 +1,5 @@
 // Figma Desktop development plugin. No network requests or existing-layer changes.
-async function placeDSSLayouts(data) {
+export async function placeDSSLayouts(figma,data) {
   const family='Noto Sans Bengali';
   const fonts=await figma.listAvailableFontsAsync();
   const faces=[];
@@ -14,7 +14,7 @@ async function placeDSSLayouts(data) {
     hashes[key]=figma.createImage(figma.base64Decode(data.images[key])).hash;
   }
   const page=figma.createPage();
-  page.name='DSS  /  Citizen services  ·  21 December';
+  page.name='DSS  /  Citizen services  ·  22 December';
   await figma.setCurrentPageAsync(page);
   const frames=[];
   const solid=c=>[{type:'SOLID',color:{r:c[0],g:c[1],b:c[2]},opacity:c[3]}];
@@ -30,7 +30,10 @@ async function placeDSSLayouts(data) {
       n.textAutoResize='WIDTH_AND_HEIGHT';
       n.characters=d.v;n.name=d.v;
       n.fills=solid(d.fill);
-      if(n.width>w+1)n.fontSize=Math.max(1,d.font*w/n.width);
+      // Fallback font metrics can overestimate Bengali conjuncts. Preserve the
+      // type scale even when the editor reports an unusually wide text run.
+      if(n.width>w+1)n.fontSize=d.font*Math.max(.97,w/n.width);
+      if(d.underline)n.textDecoration='UNDERLINE';
       n.x=d.x-px;n.y=d.y-py+(h-n.height)/2;
       return n;
     }
@@ -38,7 +41,7 @@ async function placeDSSLayouts(data) {
       try{
         n=figma.createNodeFromSvg(d.svg);
         parent.appendChild(n);
-        n.clipsContent=false;
+        n.fills=[];n.clipsContent=false;
       }catch(err){skipped.push(d.name);return null}
     }else{
       n=d.children&&d.children.length?figma.createFrame():figma.createRectangle();
@@ -68,6 +71,5 @@ async function placeDSSLayouts(data) {
   }
   page.selection=frames;
   figma.viewport.scrollAndZoomIntoView(frames);
-  figma.closePlugin(skipped.length?'Four layouts added. Review '+skipped.length+' unsupported icons.':'Four editable DSS layouts added');
+  return {frames,skipped};
 }
-placeDSSLayouts(design).catch(e=>figma.closePlugin('Import stopped. '+String(e.message || e)));

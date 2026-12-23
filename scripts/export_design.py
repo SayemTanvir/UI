@@ -42,13 +42,20 @@ with sync_playwright() as pw:
         print(names[n],len(parts),'layers',len(texts),'text runs')
     browser.close()
 data={'screens':screens,'images':{v:k for k,v in art.items()}}
-plugin=(base/'design/prototype/import-river.js').read_text(encoding='utf8')
+plugin=(base/'design/prototype/import-river.js').read_text(encoding='utf8').replace('export async function','async function')
+plugin+="""
+placeDSSLayouts(figma,design).then(({skipped})=>{
+  figma.closePlugin(skipped.length?'Four layouts added. Review '+skipped.length+' unsupported icons.':'Four editable DSS layouts added');
+}).catch(e=>figma.closePlugin('Import stopped. '+String(e.message || e)));
+"""
 (dst/'code.js').write_text("const design = "+json.dumps(data,ensure_ascii=False,separators=(',',':'))+";\n"+plugin,encoding='utf8')
-(dst/'README.txt').write_text("""DSS citizen services | 21 December 2026
+(dst/'README.txt').write_text("""DSS citizen services | 22 December 2026
 
 The four-page PDF is the visual reference. Open DSS-Interactive.html in Chrome or Edge for the working interactions. The numbers, dates and programme information in the prototype are snapshots.
 
-Editable Figma Design frames
+Separate importer for Figma Desktop
+
+If you already imported the separate .fig file, you can skip this method. This backup lets you add the same four frames directly to another file using a local plugin.
 
 1. Extract this ZIP. Open Figma Desktop and a design with room for one new page.
 2. In Plugins > Development > New plugin, create a Figma Design plugin without a UI using JavaScript. Choose an empty folder. Figma will assign a plugin ID.
@@ -61,4 +68,5 @@ The four SVGs are alternative visual references with text outlined. Use the impo
 """,encoding='utf8')
 (dst/'MAP-LICENSE.txt').write_bytes((base/'design/assets/MAP-LICENSE.txt').read_bytes())
 with zipfile.ZipFile(base/'output/DSS-Design-files.zip','w',zipfile.ZIP_DEFLATED) as z:
-    for file in sorted(dst.iterdir()):z.write(file,file.name)
+    for name in [*(n+'.svg' for n in names),'code.js','README.txt','MAP-LICENSE.txt']:
+        z.write(dst/name,name)

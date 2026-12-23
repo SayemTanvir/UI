@@ -27,6 +27,15 @@ with sync_playwright() as pw:
         if width in (390,1440):
             assert loc('.guide-entry').bounding_box()['height']<=54
             assert loc('.updates .news').bounding_box()['width']<=width
+        # The three routes must travel with the allowance tile, ahead of map/gallery.
+        assert loc('.popular .benefit .allowance-path a').count()==3
+        panel=loc('.benefit').bounding_box()
+        for link in loc('.allowance-path a').all():
+            box=link.bounding_box()
+            assert box['height']>=44 and box['width']>=44
+            assert box['y']+box['height']<=panel['y']+panel['height']+1
+            assert box['y']+box['height']<=t.viewport_size['height']
+            assert box['y']<min(loc(x).bounding_box()['y'] for x in ('.inline-finder','.highlights'))
         if width==390:
             box = loc('.card').nth(3).bounding_box()
             assert box['y']+box['height']<=844

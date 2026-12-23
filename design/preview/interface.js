@@ -28,7 +28,19 @@ function siteChrome(inner){
  <small class="disclaimer">${t('প্রতিযোগিতার জন্য তৈরি নকশার নমুনা। সরকারি সেবার জন্য সংশ্লিষ্ট সরকারি পোর্টাল ব্যবহার করুন।')}</small></div>`
 }
 const emblem=(sym,color)=>`<span class="disc ${color}">${ico(sym,34)}</span>`;
-const serviceCard=([sym,s,body,c,b,d])=>action(d,`${stitchedFlower()}<span class="spread">${emblem(sym,c)}${ico('right',22)}</span><strong>${t(s)}</strong><span class="hint">${d==='detail'?bilingual('যোগ্যতা ও আবেদন','Eligibility and steps'):t(body)}</span>`,'card');
+function serviceCard([sym,s,body,c,b,d]){
+ if(d==='detail'){
+  const lead=action(d,emblem(sym,c)+'<span class="benefit-title"><strong>'+t(s)+'</strong><span>'+
+   bilingual('মাসে '+t('৭০০ টাকা'),t('৭০০ টাকা')+' a month')+'</span></span><span class="seal-action">'+stitchedFlower()+ico('right',22)+'</span>','card');
+  return '<div class="benefit">'+lead+allowanceGuide()+'</div>'
+ }
+ return action(d,`${stitchedFlower()}<span class="spread">${emblem(sym,c)}${ico('go',22)}</span><strong>${t(s)}</strong><span class="hint">${t(body)}</span>`,'card')
+}
+function trackingHelp(){
+ return `<div class="after-apply"><h3>${ico('clock',23)}${bilingual('ইতিমধ্যে আবেদন করেছেন?','Already applied?')}</h3>
+ <p>${bilingual('আবেদনের ট্র্যাকিং আইডি দিয়ে সরকারি পোর্টালে সর্বশেষ অবস্থা দেখুন।','Use your tracking ID to check the latest status on the official portal.')}</p>
+ ${jump(u.tracking,trackLabel(),'go')}</div>`
+}
 const serviceLink=([sym,s,body,c,b,d])=>action(d,emblem(sym,c)+`<span>${t(s)}</span>`+ico(d==='detail'?'right':'go',19),'choice');
 function noticeList(){
  return bulletins.map(([date,title,slug],i)=>{
@@ -51,7 +63,8 @@ function home({photo=0,query='',finderState}={}){
  <section class="wrap popular"><div class="title spread"><h2>${t('জনপ্রিয় সেবা')}</h2>${jump('services',t('সব সেবা'))}</div>
  <div class="cards">${services.slice(0,4).map(serviceCard).join('')}</div>${shortcuts()}</section>
  ${finder(false)}<div class="wrap updates">${highlights()}<section class="news"><div class="columns">
- ${allowanceGuide()}
+ <h2>${bilingual('আবেদন ও সহায়তা','Applications and help')}</h2>
+ ${trackingHelp()}
  <aside class="help mint"><h3>${ico('headphones',26)}${t('সহায়তা প্রয়োজন?')}</h3>
  ${action('tel:333',ico('phone',21)+t('জাতীয় তথ্য ও সেবা')+`<strong>${num(333)}</strong>`,'phone')}
  ${action('tel:1098',ico('phone',21)+t('শিশু সহায়তা ফোন')+`<strong>${num(1098)}</strong>`,'phone')}
@@ -90,9 +103,7 @@ function detail(){
  <section class="procedure"><h2>${sectionNumber(3)}${t('কীভাবে আবেদন করবেন?')}</h2>
  <ol class="steps">${[t('আবেদন চলাকালে সরকারি ভাতা পোর্টালে গিয়ে ‘বয়স্ক ভাতা’ বেছে নিন।'),t('পরিচয়পত্র অনুযায়ী ব্যক্তিগত তথ্য ও যোগাযোগের ঠিকানা লিখুন।'),t('সব তথ্য মিলিয়ে দেখে আবেদন জমা দিন। প্রয়োজনে স্থানীয় সমাজসেবা কার্যালয়ে যোগাযোগ করুন।')].map((s,i)=>`<li><span>${ico(['globe','doc','check'][i],18)}</span>${s}</li>`).join('')}</ol>
  ${btn(u.portal,t('আবেদন পোর্টালে যান'),'handset','','go')}${jump(u.info,bilingual('সমাজসেবা অধিদপ্তরের নির্দেশনা','Official DSS guidance'),'go')}
- <div class="after-apply"><h3>${ico('clock',23)}${bilingual('ইতিমধ্যে আবেদন করেছেন?','Already applied?')}</h3>
- <p>${bilingual('আবেদনের ট্র্যাকিং আইডি দিয়ে সরকারি পোর্টালে সর্বশেষ অবস্থা দেখুন।','Use your tracking ID to check the latest status on the official portal.')}</p>
- ${jump(u.tracking,trackLabel(),'go')}</div></section></article>
+ ${trackingHelp()}</section></article>
  <aside class="office mint"><button data-do="office" class="mini-map" aria-label="${t('বিভাগীয় মানচিত্র খুলুন')}">${bdMap(false)}</button><h3>${ico('map',24)}${t('সরাসরি সহায়তা')}</h3>
  <p>${t('উপজেলা বা শহর সমাজসেবা কার্যালয়ে যোগাযোগ করুন।')}</p>${jump('office',t('কার্যালয় খুঁজুন'))}</aside>
  ${answersPanel()}</div>`;

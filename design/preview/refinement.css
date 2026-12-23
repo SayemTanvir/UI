@@ -45,7 +45,7 @@ body.large-print .guide-bar button{font-size:19px}
 .updates .highlights{width:100%;margin:0;min-width:0;padding:0}
 .updates .news{padding:0;background:none;min-width:0}
 .updates .columns{display:flex;flex-direction:column;gap:20px;align-items:stretch}
-.allowance-path h2,.updates .event-head{min-height:44px;margin-bottom:17px}
+.updates .columns>h2,.updates .event-head{min-height:44px;margin-bottom:17px}
 .updates .event-feature{display:block;border-radius:20px}
 .updates .event-stage{aspect-ratio:1.88;min-height:0}
 .updates .event-panel{padding:18px 24px 20px;gap:10px}
@@ -72,9 +72,7 @@ body.large-print .guide-bar button{font-size:19px}
 .inline-finder{margin-bottom:40px}
 @media(min-width:1200px){
  .updates .news{align-self:stretch}
- .updates .columns{height:100%;justify-content:space-between}
-
-
+ .updates .columns{height:100%}
  .inline-finder:has(.resultbar) .atlas{padding:28px 0;--map-width:300px}
  .inline-finder .location-content{padding-block:30px}
 }
@@ -158,30 +156,9 @@ body.large-print .guide-bar button{font-size:19px}
 .card .stitch{width:128px;right:-34px;bottom:-50px;color:var(--accent);opacity:.10;transition:transform .4s ease}
 .card:hover .stitch{transform:rotate(12deg)}
 .rate .stitch{width:136px;right:26%;top:-89px;color:#f6cb71;opacity:.20}
-.cards .card[data-do="detail"]{background:#075346;border-color:#075346;color:white}
-.cards .card[data-do="detail"] .hint{color:#e0f2e9}
-.cards .card[data-do="detail"] .disc{background:#207061;color:#fff}
-.cards .card[data-do="detail"] .spread>.ico{border-color:#ffd372;background:#ffd372;color:#083f34}
-.cards .card[data-do="detail"] .stitch{color:#ffdf8e;opacity:.26}
-[data-theme=dark] .cards .card[data-do="detail"]{background:#0b5146;border-color:#4b897c}
-[data-theme=dark] .cards .card:not([data-do="detail"]) .stitch{opacity:.15}
-body:is(.simple-view,.contrast) .card .stitch,body.contrast .rate .stitch{display:none}
+body:is(.simple-view,.contrast) :is(.card,.benefit,.rate) .stitch{display:none}
 @media(prefers-reduced-motion:reduce){.card .stitch{transition:none;transform:none!important}}
-
-/* The same numbered questions appear beside the gallery and on the service page. */
-.allowance-path h2{display:flex;align-items:center;line-height:1.32;font-size:clamp(23px,2vw,30px)}
-.allowance-path ol{padding:0;list-style:none;margin:0}
-.allowance-path li{position:relative}
-.allowance-path a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 3px;border-radius:10px;min-height:84px}
-.allowance-path a:hover,.allowance-path a:focus-visible{background:var(--paper)}
-.allowance-path li:not(:last-child):after{content:"";position:absolute;left:23px;top:calc(50% + 24px);height:calc(100% - 48px);border-left:2px dashed #99bfb2;pointer-events:none}
 .step-number{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;background:var(--green);color:var(--canvas,#fff);border-radius:50%;font-size:20px;line-height:1;font-weight:650}
-.allowance-path a:hover .step-number,.allowance-path a:focus-visible .step-number{background:#ffd372;color:#113d35}
-.allowance-path a>.ico{color:var(--green);margin-right:8px}
-.allowance-path a:hover>.ico{transform:translateX(4px)}
-.allowance-path b,.allowance-path small{display:block}
-.allowance-path b{font-size:19px;font-weight:650;line-height:1.45;color:var(--ink)}
-.allowance-path small{font-size:16px;margin-top:2px;color:var(--muted)}
 .information article h2{display:flex;align-items:center;gap:11px}
 .information .step-number{width:34px;height:34px;font-size:18px}
 .proof .prepared:not([hidden]){margin-top:8px;display:flex;justify-content:flex-end}
@@ -205,9 +182,6 @@ body:is(.simple-view,.contrast) .card .stitch,body.contrast .rate .stitch{displa
 .updates .help h3{font-size:21px}
 .updates .help .jump{min-height:42px}
 @media(max-width:1100px){
- .allowance-path a{padding:10px 3px;gap:12px;min-height:76px}
- .allowance-path b{font-size:18px}
- .allowance-path small{font-size:15px}
  .updates .columns{gap:12px}
  .updates .help{padding:14px 16px}
  .notices-compact{padding-top:6px}
@@ -215,13 +189,6 @@ body:is(.simple-view,.contrast) .card .stitch,body.contrast .rate .stitch{displa
 @media(max-width:740px){
  .card .stitch{width:95px;right:-29px;bottom:-39px}
  .rate .stitch{width:106px;right:35%;top:-62px}
- .allowance-path h2{margin:0 0 5px;min-height:0}
- .allowance-path a{min-height:69px;gap:12px;padding:8px 0}
- .allowance-path .step-number{height:34px;width:34px;font-size:18px}
- .allowance-path li:not(:last-child):after{left:16px;top:calc(50% + 21px);height:calc(100% - 42px)}
- .allowance-path a>.ico{margin-right:2px}
- .allowance-path b{font-size:17px}
- .allowance-path small{font-size:14px}
  .notices-compact{gap:0 8px;border:0;padding:0}
  .notices-compact button,.notices-compact .jump{font-size:15px}
  .information .step-number{width:28px;height:28px;font-size:16px}
@@ -237,5 +204,127 @@ body:is(.simple-view,.contrast) .card .stitch,body.contrast .rate .stitch{displa
  .notices-compact button,.notices-compact .jump{font-size:14px}
  .notices-compact button .ico:last-child{display:none}
 }
-.large-print .allowance-path b{font-size:20px}
-.large-print .allowance-path small,.large-print .notices-compact button{font-size:18px}
+.large-print .notices-compact button{font-size:18px}
+.updates .columns>h2{margin:0;display:flex;align-items:center}
+@media(min-width:1200px){
+ .updates .help{flex:1;display:flex;flex-direction:column;justify-content:space-around;padding:25px 24px 19px}
+ .updates .help .phone{min-height:64px;margin:7px 0}
+ .updates .after-apply{min-height:182px;display:flex;flex-direction:column;justify-content:center}
+ .updates .help .jump,.updates .after-apply .jump{align-self:flex-start}
+}
+.updates .after-apply{padding:22px 24px 14px;border:1px solid var(--line);border-radius:var(--r)}
+.updates .after-apply h3 .ico{color:var(--green)}
+.updates .after-apply p{margin:10px 0}
+.updates .after-apply .jump{min-height:44px}
+@media(max-width:1000px){.updates .after-apply{padding:16px 16px 9px}.updates .after-apply p{margin:6px 0}}
+
+/* Keep the three links with the benefit in reading, keyboard and visual order. */
+.popular .cards{grid-template-columns:1.97fr repeat(3,minmax(0,1fr));gap:16px}
+.cards .card{min-width:0}
+.cards>.card{padding:20px;display:flex;flex-direction:column}
+.cards>.card .spread{width:100%}
+.cards>.card strong{line-height:1.33}
+.benefit{
+ position:relative;isolation:isolate;overflow:hidden;min-width:0;
+ display:flex;flex-direction:column;justify-content:space-between;
+ border:1px solid #075346;border-radius:var(--r);background:#075346;color:white;
+}
+.benefit .seal-action{position:relative;margin-left:auto;flex:none;display:flex;align-items:center;justify-content:center}
+.benefit .seal-action .stitch{width:166px;right:auto;bottom:auto;color:#ffdc82;opacity:.24}
+.benefit .seal-action .ico{position:relative}
+.cards .benefit .card{
+ background:none;color:inherit;border:none;border-radius:0;display:flex;overflow:visible;
+ align-items:center;gap:16px;padding:20px 24px 17px;flex:1;transform:none;box-shadow:none;
+}
+.cards .benefit .card .disc{background:#207061;color:white;flex:none}
+.benefit .benefit-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cards .benefit .card strong{font-size:26px;line-height:1.25;margin:0;min-height:0}
+.benefit-title>span{color:#ffda85;font-size:17px;font-weight:600}
+.benefit .seal-action .ico{margin-left:auto;color:#083f34;background:#ffd372;width:38px;height:38px;border-radius:50%;flex:none}
+.benefit .seal-action .ico svg{width:22px;height:22px}
+.benefit .card:is(:focus-visible,:hover) strong{text-decoration:underline;text-underline-offset:5px}
+.benefit .card:is(:focus-visible,:hover) .seal-action .ico{transform:translateX(3px)}
+.benefit a:focus-visible{outline:3px solid #ffdc82;outline-offset:-4px}
+.allowance-path{margin:0 14px}
+.allowance-path ol{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0}
+.allowance-path li{position:relative;min-width:0}
+.allowance-path li+li:before{
+ content:"";position:absolute;top:24px;right:calc(50% + 22px);width:calc(100% - 44px);
+ height:1px;border-top:2px dashed #92b8a3;pointer-events:none;
+}
+.allowance-path a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 0 15px;min-height:48px;border-radius:12px}
+.allowance-path b{font-size:17px;line-height:1.3;font-weight:600}
+.allowance-path .step-number{width:30px;height:30px;font-size:17px;color:#fff6df;background:#075346;border:1px solid #f5d184;transition:background-color .18s}
+.allowance-path a:is(:hover,:focus-visible) .step-number{background:#ffda85;color:#073e35}
+.allowance-path a:is(:hover,:focus-visible) b{color:#ffda85;text-decoration:underline;text-underline-offset:4px}
+[data-theme=dark] .benefit{border-color:#508f81}
+[data-theme=dark] .cards>.card .stitch{opacity:.15}
+body.contrast .benefit{border-color:currentColor;background:#05362c}
+body.mark-links .benefit a{box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1199px){
+ .popular .cards{gap:12px;grid-template-columns:1.9fr repeat(3,minmax(0,1fr))}
+ .cards>.card{padding:16px}
+ .cards .benefit .card{padding:15px 16px;gap:10px}
+ .benefit .seal-action .stitch{width:124px}
+ .cards .benefit .card strong{font-size:22px}
+ .allowance-path{margin-inline:6px}
+ .allowance-path b{font-size:16px}
+ :lang(en) .allowance-path b{font-size:14px}
+}
+@media(max-width:960px){
+ .popular .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .benefit{grid-column:1/-1;flex-direction:row;align-items:stretch}
+ .allowance-path{width:50%;margin:0;align-self:center;padding-right:9px}
+ .benefit .seal-action .stitch{width:115px}
+ .allowance-path a{padding-bottom:10px}
+ .cards .benefit .seal-action .ico{width:30px;height:30px}
+ .cards .benefit .seal-action .ico svg{width:18px;height:18px}
+}
+@media(max-width:740px){
+ .popular .cards{gap:10px}
+ .benefit{border-radius:15px;flex-direction:column}
+ .benefit .seal-action .stitch{width:121px}
+ .cards .benefit .card{padding:13px 17px 6px;gap:12px}
+ .cards .benefit .card strong{font-size:21px}
+ .benefit-title>span{font-size:15px}
+ .allowance-path{padding:0 8px;width:100%}
+ .allowance-path a{padding:8px 0 12px;gap:5px}
+ .allowance-path .step-number{width:26px;height:26px;font-size:16px}
+ .allowance-path li+li:before{top:20px;width:calc(100% - 38px);right:calc(50% + 19px)}
+ .cards>.card{padding:12px}
+ .cards>.card strong{font-size:17px;margin-top:10px}
+}
+@media(max-width:550px){
+ .popular .cards{gap:9px}
+ .popular .cards>.card{padding:11px 6px 12px;text-align:center;align-items:center}
+ .cards>.card .spread{justify-content:center}
+ .cards>.card .spread>.ico,.cards>.card .hint{display:none}
+ .cards>.card .stitch{width:72px;top:-38px;right:-31px}
+ .cards>.card strong{font-size:17px;line-height:1.35;margin:8px 0 0;text-wrap:balance}
+ html:lang(bn) body:not(.large-print) .cards>.card strong{max-width:5em}
+ html:lang(en) body:not(.large-print) .cards>.card{padding-inline:3px}
+ html:lang(en) body:not(.large-print) .cards>.card strong{font-size:15px;letter-spacing:-.02em}
+ html:lang(en) body:not(.large-print) .benefit .card strong{font-size:19px;margin:0}
+}
+@media(max-width:378px){
+ .cards .benefit .card{padding-inline:12px;gap:8px}
+ .allowance-path{padding-inline:3px}
+ .allowance-path b{font-size:15px}
+ .cards>.card strong{font-size:15px}
+ html:lang(en) body:not(.large-print) .cards>.card strong{font-size:14px}
+}
+.large-print .cards>.card strong,.large-print .allowance-path b{font-size:19px}
+@media(max-width:1100px){
+ .large-print .popular .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .large-print .benefit{grid-column:1/-1}
+}
+@media(max-width:740px){
+ .large-print .popular .cards{grid-template-columns:1fr}
+ .large-print .cards>.card{flex-direction:row;align-items:center;text-align:left;gap:12px;padding:11px 14px}
+ .large-print .cards>.card .spread{width:auto}
+ .large-print .cards>.card .spread>.ico,.large-print .cards>.card .hint{display:none}
+ .large-print .cards>.card strong{margin:0;min-height:0}
+ .large-print .allowance-path ol{grid-template-columns:1fr}
+ .large-print .allowance-path li:before{display:none}
+ .large-print .allowance-path a{flex-direction:row;gap:12px;padding:10px 12px}
+}

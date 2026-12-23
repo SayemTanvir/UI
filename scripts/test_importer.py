@@ -18,7 +18,32 @@ with ZipFile(dst/'DSS-Design-files.zip') as z:
 screens=json.loads(script.split(';\n',1)[0].split(' = ',1)[1])['screens']
 with pdf.open(dst/'pdf/DSS-Citizen-Services.pdf') as doc:
     assert len(doc)==4
+    catalog=doc.pdf_catalog()
+    bookmarks=doc.get_outline_xrefs()
+    assert len(bookmarks)==len(doc)
+    assert doc.xref_get_key(catalog,'OpenAction')==doc.xref_get_key(bookmarks[0],'A/D')
+    assert doc.xref_get_key(catalog,'PageMode')==('name','/UseOutlines')
     for i,(page,screen) in enumerate(zip(doc,screens)):
+        kind,destination=doc.xref_get_key(bookmarks[i],'A/D')
+        view='/XYZ 0 ' if i%2 else '/FitH '
+        assert kind=='array' and destination.startswith(f'[{page.xref} 0 R{view}'),destination
+        assert abs(float(destination.split(view)[1].rstrip(']').split()[0])-page.rect.height)<.01
+        if i%2:
+            assert destination.endswith(' 1]')
+        jumps=[link for link in page.get_links() if link['kind']==pdf.LINK_GOTO]
+        for link in jumps:
+            assert link['page']%2==i%2,link
+            assert 0<=link['to'].y<doc[link['page']].rect.height,link
+        if i>=2:
+            # Office buttons should land on the homepage map at the same device width.
+            home=i%2
+            destinations=sorted({round(a['to'].y) for a in doc[home].get_links()
+                                 if a.get('page')==home and a['to'].y>0})
+            # Page order is popular services, office map, then desktop highlights.
+            assert len(destinations)==(2 if home else 3),destinations
+            map_y=destinations[1]
+            assert any(a['page']==home and abs(a['to'].y-map_y)<1 for a in jumps)
+            assert any(a['page']==i and a['to'].y>0 for a in jumps)
         assert any(link.get('page')==(i+2)%4 for link in page.get_links())
         assert any(link.get('uri','').endswith('/application-tracking') for link in page.get_links())
         if i<2:

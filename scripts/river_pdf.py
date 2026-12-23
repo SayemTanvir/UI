@@ -52,16 +52,24 @@ with sync_playwright() as p:
             for(const a of document.querySelectorAll('.allowance-path a')){
                 links.push({rect:bounds(a),to:'detail',step:Number(a.dataset.step)});
             }
-            for(const [sel,to] of [['.guide-open','.popular'],['header [data-do="office"]','.inline-finder'],['header [data-do="highlights"]','.highlights']]){
-                const section=document.querySelector(to);
-                if(!section)continue;
+            for(const [sel,section] of [
+                ['.guide-open, [data-do="services"], #search button','.popular'],
+                ['[data-do="office"]','.inline-finder'],
+                ['[data-do="highlights"]','.highlights'],
+                ['[data-do="q1"]','.information article h2']
+            ]){
                 for(const a of document.querySelectorAll(sel)){
-                    if(a.getClientRects().length)links.push({rect:bounds(a),to:'self',y:section.getBoundingClientRect().top-12})
+                    if(a.getClientRects().length)links.push({rect:bounds(a),section})
                 }
             }
             const notices=document.querySelector('.notices-compact button');
             if(notices)links.push({rect:bounds(notices),uri:u.notice});
-            return links;
+            const anchors={};
+            for(const sel of ['.popular','.inline-finder','.highlights','.information article h2']){
+                const target=document.querySelector(sel);
+                if(target)anchors[sel]=bounds(target)[1]-12;
+            }
+            return {links,anchors};
         }"""))
         page.add_style_tag(content=f"@page{{ size:{w}px {height+4}px }} body{{width:{w}px}}")
         payload=page.pdf(width=f'{w}px',height=f'{height+4}px',prefer_css_page_size=True,print_background=True,tagged=True)
@@ -74,14 +82,30 @@ with sync_playwright() as p:
     browser.close()
 doc.set_metadata({"title": "Department of Social Services | Bangladesh", "subject":"Homepage and old age allowance service | UI design concept"})
 doc.set_toc([[1,title,i+1] for i,title in enumerate(titles)])
-for i,links in enumerate(navigation):
-    for link in links:
+# Open at the top of the desktop design. Fitting an entire tall page makes
+# Bengali body text tiny. Give mobile bookmarks a phone-sized view on laptops.
+catalog=doc.pdf_catalog()
+doc.xref_set_key(catalog,'PageMode','/UseOutlines')
+for i,ref in enumerate(doc.get_outline_xrefs()):
+    page=doc[i]
+    top=page.rect.height
+    view=f'/XYZ 0 {top} 1' if i%2 else f'/FitH {top}'
+    destination=f'[{page.xref} 0 R {view}]'
+    doc.xref_set_key(ref,'A/D',destination)
+    if i==0:
+        doc.xref_set_key(catalog,'OpenAction',destination)
+for i,screen in enumerate(navigation):
+    for link in screen['links']:
         box=pdf.Rect(*(v*.75 for v in link['rect']))
         if 'uri' in link:
             doc[i].insert_link({'kind':pdf.LINK_URI,'from':box,'uri':link['uri']})
             continue
-        target={'self':i, 'home':i%2, 'detail':2+i%2}[link['to']]
-        y=section_offsets[target][link['step']] if 'step' in link else link['y']
+        if 'section' in link:
+            target=i if link['section'] in screen['anchors'] else i%2
+            y=navigation[target]['anchors'][link['section']]
+        else:
+            target={'self':i, 'home':i%2, 'detail':2+i%2}[link['to']]
+            y=section_offsets[target][link['step']] if 'step' in link else link['y']
         doc[i].insert_link({'kind':pdf.LINK_GOTO, 'from':box,
                             'page':target, 'to':pdf.Point(0,y*.75), 'zoom':0})
     # Keep native resolution and vector lettering. Compress only the large, opaque hero photo.

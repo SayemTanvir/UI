@@ -59,7 +59,7 @@ The script builds a fresh document, reopens the saved bytes, checks the four fra
 
 ## Sources and attribution
 
-- The [DSS website](https://dss.gov.bd/) supplied the government seal, footer skyline and the [leadership portrait references](design/assets/members.json). [Ministry of Social Welfare photographs and captions](design/assets/highlights/events.json) belong to their respective publishers. Check permissions before reuse.
-- The home portrait and harvest landscape are AI-assisted concept artwork. The portrait illustrates a service journey and does not identify a beneficiary.
+- The [DSS website](https://dss.gov.bd/) supplied the government seal, footer skyline and [leadership portraits](design/assets/members.json). The [gallery source list](design/assets/highlights/events.json) identifies the Ministry of Social Welfare or the Department of Social Services as the publisher of each photograph and caption. Check permissions before reuse.
+- The homepage portrait and harvest landscape are concept artwork. The portrait illustrates a family looking for services and does not identify a beneficiary.
 - [DSS service information](https://dss.gov.bd/pages/static-pages/old-age-allowance-46bea6-6922dcb2933eb65569e11974) and office information are snapshots from December 2026. Verify current information with the department. Local place spellings are approximate.
 - [Map attribution](design/assets/MAP-LICENSE.txt) covers district boundaries from the Bangladesh Bureau of Statistics and OCHA ROAP via geoBoundaries. See also the licences for [Noto Sans Bengali](design/assets/FONT-LICENSE.txt), [Lucide](design/assets/lucide-LICENSE.txt) and [Material icons](design/assets/material-LICENSE.txt).

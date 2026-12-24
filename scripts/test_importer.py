@@ -19,6 +19,7 @@ screens=json.loads(script.split(';\n',1)[0].split(' = ',1)[1])['screens']
 with pdf.open(dst/'pdf/DSS-Citizen-Services.pdf') as doc:
     assert len(doc)==4
     catalog=doc.pdf_catalog()
+    assert doc.xref_get_key(catalog,'Lang')==('string','bn-BD')
     bookmarks=doc.get_outline_xrefs()
     assert len(bookmarks)==len(doc)
     assert doc.xref_get_key(catalog,'OpenAction')==doc.xref_get_key(bookmarks[0],'A/D')

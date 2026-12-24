@@ -85,6 +85,8 @@ doc.set_toc([[1,title,i+1] for i,title in enumerate(titles)])
 # Open at the top of the desktop design. Fitting an entire tall page makes
 # Bengali body text tiny. Give mobile bookmarks a phone-sized view on laptops.
 catalog=doc.pdf_catalog()
+# Set the reading language for viewers that support automatic voice selection.
+doc.xref_set_key(catalog,'Lang','(bn-BD)')
 doc.xref_set_key(catalog,'PageMode','/UseOutlines')
 for i,ref in enumerate(doc.get_outline_xrefs()):
     page=doc[i]
